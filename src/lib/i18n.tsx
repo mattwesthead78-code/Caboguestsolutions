@@ -86,9 +86,11 @@ export function Flag({
     >
       {locale === "en" ? (
         <>
-          <rect width="21" height="15" fill="#fff" />
-          <rect x="9" width="3" height="15" fill="#CE1126" />
-          <rect y="6" width="21" height="3" fill="#CE1126" />
+          <rect width="21" height="15" fill="#012169" />
+          <path d="M0 0L21 15M21 0L0 15" stroke="#fff" strokeWidth="3" />
+          <path d="M0 0L21 15M21 0L0 15" stroke="#C8102E" strokeWidth="1" />
+          <path d="M10.5 0V15M0 7.5H21" stroke="#fff" strokeWidth="5" />
+          <path d="M10.5 0V15M0 7.5H21" stroke="#C8102E" strokeWidth="3" />
         </>
       ) : null}
       {locale === "es" ? (

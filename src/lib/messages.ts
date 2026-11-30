@@ -14,7 +14,6 @@ export const en = {
   "nav.about": "About",
   "nav.contact": "Contact",
   "nav.rackfolio": "RackFolio",
-  "solutions.hero.kicker": "CaboGuest Solutions",
   "solutions.hero.lead": "Software built around your",
   "solutions.hero.word.1": "hotel.",
   "solutions.hero.word.2": "restaurant.",

@@ -103,12 +103,9 @@ function Home() {
       <HeroSection image="/images/dining.webp" alt="">
         <div className="relative z-10 mx-auto grid min-h-[100svh] max-w-6xl items-center gap-14 px-5 pb-20 pt-28 md:px-8 lg:grid-cols-12 lg:gap-10 lg:pb-24">
           <div className="lg:col-span-7">
-            <p className="rise-in font-display text-2xl font-semibold tracking-tight text-fg">
-              {t("solutions.hero.kicker")}
-            </p>
             <h1
               style={stagger(1)}
-              className="rise-in mt-5 font-display text-[2.75rem] leading-[0.98] font-medium tracking-tight sm:text-6xl lg:text-7xl xl:text-[5.25rem]"
+              className="rise-in font-display text-[2.75rem] leading-[0.98] font-medium tracking-tight sm:text-6xl lg:text-7xl xl:text-[5.25rem]"
             >
               {t("solutions.hero.lead")}
               <span className="cycle italic text-accent" aria-hidden="true">

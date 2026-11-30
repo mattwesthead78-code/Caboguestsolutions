@@ -10,7 +10,6 @@ export const fr: Record<MessageKey, string> = {
   "nav.about": "À propos",
   "nav.contact": "Contact",
   "nav.rackfolio": "RackFolio",
-  "solutions.hero.kicker": "CaboGuest Solutions",
   "solutions.hero.lead": "Un logiciel construit autour de",
   "solutions.hero.word.1": "votre hôtel.",
   "solutions.hero.word.2": "votre restaurant.",

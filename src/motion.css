@@ -193,7 +193,7 @@ body::after {
   }
 }
 
-/* ─── Cycle: five stacked items take turns, 3s each. Every .cycle on a page stays in step. ─── */
+/* ─── Cycle: five stacked items take turns, 5s each. Every .cycle on a page stays in step. ─── */
 
 .cycle {
   display: grid;
@@ -210,8 +210,8 @@ body::after {
 
 @media (prefers-reduced-motion: no-preference) {
   .cycle > * {
-    animation: cycle-five 15s var(--ease-out) infinite both;
-    animation-delay: calc(var(--w, 0) * 3s);
+    animation: cycle-five 25s var(--ease-out) infinite both;
+    animation-delay: calc(var(--w, 0) * 5s);
   }
 }
 

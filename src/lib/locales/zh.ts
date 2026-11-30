@@ -10,7 +10,6 @@ export const zh: Record<MessageKey, string> = {
   "nav.about": "关于我们",
   "nav.contact": "联系我们",
   "nav.rackfolio": "RackFolio",
-  "solutions.hero.kicker": "CaboGuest Solutions",
   "solutions.hero.lead": "软件，专为您的",
   "solutions.hero.word.1": "酒店。",
   "solutions.hero.word.2": "餐厅。",
