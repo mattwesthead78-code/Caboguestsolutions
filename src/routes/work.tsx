@@ -1,28 +1,8 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { PhoneSimulator } from "@/components/phone-simulator";
-import { PageIntro, SiteShell } from "@/components/site-shell";
-import { useCopy } from "@/lib/use-copy";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
+// Old URL; the page now lives inside the Software section.
 export const Route = createFileRoute("/work")({
-  component: Work,
+  beforeLoad: () => {
+    throw redirect({ to: "/platform", hash: "portfolio", replace: true });
+  },
 });
-
-function Work() {
-  const { t } = useCopy();
-
-  return (
-    <SiteShell>
-      <PageIntro
-        kicker={t("page.work.kicker")}
-        title={t("page.work.title")}
-        lede={t("page.work.lede")}
-      />
-
-      <section className="border-t border-border bg-surface/30">
-        <div className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-24">
-          <PhoneSimulator />
-        </div>
-      </section>
-    </SiteShell>
-  );
-}

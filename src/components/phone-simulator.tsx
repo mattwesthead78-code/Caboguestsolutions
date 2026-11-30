@@ -70,7 +70,7 @@ export function PhoneSimulator({
       </div>
 
       <div className="mx-auto w-full max-w-[320px]">
-        <div className="relative rounded-[2.4rem] bg-raised p-2 shadow-[0_0_0_1px_color-mix(in_oklab,var(--color-fg)_14%,transparent),0_30px_60px_-24px_rgba(0,0,0,0.7)]">
+        <div data-tilt className="relative rounded-[2.4rem] bg-raised p-2 shadow-[0_0_0_1px_color-mix(in_oklab,var(--color-fg)_14%,transparent),0_30px_60px_-24px_rgba(0,0,0,0.7)]">
           <div className="overflow-hidden rounded-[1.9rem] bg-bg">
             <div className="flex items-center justify-between px-5 pt-3 text-[10px] text-muted">
               <span className="tabular-nums">7:02</span>
@@ -78,7 +78,7 @@ export function PhoneSimulator({
               <span>LTE</span>
             </div>
 
-            <div className="px-5 pb-5 pt-4">
+            <div key={preset.name} className="swap-in px-5 pb-5 pt-4">
               <p className="text-[10px] uppercase tracking-[0.18em] text-accent">
                 {preset.place}
               </p>
@@ -127,7 +127,7 @@ export function PhoneSimulator({
                 aria-live="polite"
               >
                 <Check className="mt-0.5 size-4 shrink-0 text-accent" />
-                <span>{status ?? "Ready."}</span>
+                <span>{status ?? t("sim.ready")}</span>
               </div>
             </div>
           </div>

@@ -1,6 +1,7 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { useCopy } from "@/lib/use-copy";
 import { cn } from "@/lib/utils";
 
 export function SiteShell({
@@ -10,35 +11,69 @@ export function SiteShell({
   children: ReactNode;
   className?: string;
 }) {
+  const { t } = useCopy();
   return (
-    <div className={cn("min-h-screen bg-bg text-fg", className)}>
+    <div className={cn("min-h-screen text-fg", className)}>
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-fg focus:px-5 focus:py-3 focus:text-sm focus:font-medium focus:text-bg"
+      >
+        {t("chrome.skip")}
+      </a>
       <SiteHeader />
-      {children}
+      <main id="main" tabIndex={-1} className="outline-none">
+        {children}
+      </main>
       <SiteFooter />
     </div>
   );
 }
 
 export function PageIntro({
-  kicker,
   title,
   lede,
+  above,
 }: {
-  kicker: string;
   title: string;
   lede: string;
+  above?: ReactNode;
 }) {
   return (
-    <section className="mx-auto max-w-6xl px-5 pb-12 pt-28 md:px-8 md:pt-32">
-      <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-accent">
-        {kicker}
-      </p>
-      <h1 className="mt-4 max-w-3xl font-display text-5xl font-medium tracking-tight md:text-7xl">
-        {title}
-      </h1>
-      <p className="mt-5 max-w-xl text-base leading-relaxed text-muted md:text-lg">
-        {lede}
-      </p>
+    <section className="relative isolate">
+      <div className="mesh" aria-hidden="true">
+        <span />
+        <span />
+        <span />
+      </div>
+      <div className="mx-auto max-w-6xl px-5 pb-12 pt-32 md:px-8 md:pb-16 md:pt-40">
+        {above}
+        <h1
+          className="rise-in max-w-3xl font-display text-5xl font-medium tracking-tight md:text-7xl"
+          style={{ "--i": 1 } as CSSProperties}
+        >
+          {title}
+        </h1>
+        <p
+          className="rise-in mt-5 max-w-xl text-base leading-relaxed text-muted md:text-lg"
+          style={{ "--i": 2 } as CSSProperties}
+        >
+          {lede}
+        </p>
+      </div>
     </section>
+  );
+}
+
+/** Section heading, revealed on scroll. */
+export function Title({ children, className }: { children: ReactNode; className?: string }) {
+  return (
+    <h2
+      className={cn(
+        "reveal max-w-3xl font-display text-[2.5rem] leading-[1] font-medium tracking-tight md:text-6xl",
+        className,
+      )}
+    >
+      {children}
+    </h2>
   );
 }

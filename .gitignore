@@ -1,0 +1,9 @@
+node_modules/
+.output/
+dist/
+.wrangler/
+.vercel/
+.claude/settings.local.json
+screenshots/
+*.log
+.env*

@@ -2,7 +2,7 @@ import { type InputHTMLAttributes, type TextareaHTMLAttributes } from "react";
 import { cn } from "@/lib/utils";
 
 const fieldClass =
-  "w-full min-h-11 rounded-xl bg-raised px-4 text-sm text-fg placeholder:text-subtle shadow-[0_0_0_1px_color-mix(in_oklab,var(--color-fg)_12%,transparent)] outline-none transition-[box-shadow] duration-150 focus:shadow-[0_0_0_1px_color-mix(in_oklab,var(--color-fg)_36%,transparent)]";
+  "w-full min-h-11 rounded-xl bg-raised px-4 text-base sm:text-sm text-fg placeholder:text-muted shadow-[0_0_0_1px_color-mix(in_oklab,var(--color-fg)_12%,transparent)] transition-[box-shadow] duration-150 focus:shadow-[0_0_0_1px_color-mix(in_oklab,var(--color-fg)_36%,transparent)]";
 
 export function Input(props: InputHTMLAttributes<HTMLInputElement>) {
   return <input {...props} className={cn(fieldClass, props.className)} />;

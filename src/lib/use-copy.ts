@@ -1,5 +1,4 @@
 import {
-  contacts,
   demos,
   industries,
   modules,
@@ -67,14 +66,6 @@ export function useCopy() {
     })),
   }));
 
-  const localizedContacts = contacts.map((c) => ({
-    ...c,
-    role: t(key(`contact.${c.id}.role`)),
-    bio: t(key(`contact.${c.id}.bio`)),
-  }));
-
-  const inquiryChips = [0, 1, 2, 3].map((i) => t(key(`chip.${i}`)));
-
   return {
     t,
     locale,
@@ -84,8 +75,6 @@ export function useCopy() {
     modules: localizedModules,
     process: localizedProcess,
     demos: localizedDemos,
-    contacts: localizedContacts,
-    inquiryChips,
     company: {
       eyebrow: t("company.eyebrow"),
       tagline: t("company.tagline"),

@@ -1,0 +1,68 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "homepage",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "scripts/with-app-env.mjs",
+        "node",
+        "node_modules/vite/bin/vite.js",
+        "dev",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8090"
+      ],
+      "port": 8090
+    },
+    {
+      "name": "bar-app",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "C:/Users/fabia/Desktop/Bar App/node_modules/vite/bin/vite.js",
+        "C:/Users/fabia/Desktop/Bar App",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "5190"
+      ],
+      "port": 5190
+    },
+    {
+      "name": "gastroly-lite",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "C:/Users/fabia/Desktop/Omuh Burger",
+        "run",
+        "lite"
+      ],
+      "port": 54361,
+      "env": {
+        "LITE_PORT": "54361",
+        "LITE_DATA_DIR": ".data/supabase-lite-site"
+      }
+    },
+    {
+      "name": "gastroly-web",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "C:/Users/fabia/Desktop/Omuh Burger",
+        "run",
+        "dev",
+        "-w",
+        "@gastroly/web",
+        "--",
+        "-p",
+        "3040"
+      ],
+      "port": 3040,
+      "env": {
+        "NEXT_DIST_DIR": ".next-site",
+        "NEXT_PUBLIC_SUPABASE_URL": "http://127.0.0.1:54361"
+      }
+    }
+  ]
+}

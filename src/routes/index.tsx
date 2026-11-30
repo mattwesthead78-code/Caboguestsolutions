@@ -1,263 +1,316 @@
+import type { CSSProperties } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Download } from "lucide-react";
-import { PhoneSimulator } from "@/components/phone-simulator";
-import { SiteShell } from "@/components/site-shell";
-import { androidApk } from "@/lib/content";
+import {
+  ArrowDown,
+  ArrowUpRight,
+  BellRing,
+  Car,
+  ChefHat,
+  Martini,
+  PackageMinus,
+  QrCode,
+  Sparkles,
+  UserCheck,
+  Rocket,
+  BadgeCheck,
+} from "lucide-react";
+import { HeroSection } from "@/components/hero-section";
+import { ProblemFix } from "@/components/problem-fix";
+import { LiveChip, ScreenFrame } from "@/components/screen-frame";
+import { SiteShell, Title } from "@/components/site-shell";
+import { SpeakButton } from "@/components/speak-button";
+import type { MessageKey } from "@/lib/messages";
 import { useCopy } from "@/lib/use-copy";
+import { cn } from "@/lib/utils";
 
-export const Route = createFileRoute("/")({ component: Home });
+export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [{ title: "CaboGuest Solutions · Software for hospitality businesses" }],
+  }),
+  component: Home,
+});
+
+const k = (value: string) => value as MessageKey;
+const stagger = (i: number) => ({ "--i": i }) as CSSProperties;
+const turn = (i: number) => ({ "--w": i }) as CSSProperties;
+
+// One entry drives a row of the catalogue and one turn of the hero: entry n pairs with `solutions.hero.word.n`.
+// Adding one needs its `solutions.<id>.*` keys in every locale, and the five-step .cycle timing in motion.css.
+const solutions = [
+  {
+    id: "rackfolio",
+    image: "/images/portfolio/overview.webp",
+    screen: true,
+    link: { to: "/rackfolio" },
+    live: [
+      { icon: Sparkles, copy: "home.hero.live.1" },
+      { icon: QrCode, copy: "home.hero.live.2" },
+    ],
+  },
+  {
+    id: "gastroly",
+    image: "/images/portfolio/gastroly-register.webp",
+    screen: true,
+    link: { to: "/platform", search: { product: "gastroly" } },
+    live: [
+      { icon: ChefHat, copy: "solutions.gastroly.live.1" },
+      { icon: PackageMinus, copy: "solutions.gastroly.live.2" },
+    ],
+  },
+  {
+    id: "bar",
+    image: "/images/portfolio/bar-tickets.webp",
+    screen: true,
+    link: { to: "/platform", search: { product: "bar" } },
+    live: [
+      { icon: Martini, copy: "solutions.bar.live.1" },
+      { icon: BellRing, copy: "solutions.bar.live.2" },
+    ],
+  },
+  {
+    id: "guest",
+    image: "/images/spa.webp",
+    screen: false,
+    link: { to: "/platform", hash: "app" },
+    live: [
+      { icon: UserCheck, copy: "solutions.guest.live.1" },
+      { icon: Car, copy: "solutions.guest.live.2" },
+    ],
+  },
+  {
+    id: "custom",
+    image: "/images/custom-software.jpg",
+    screen: false,
+    link: { to: "/contact" },
+    live: [
+      { icon: Rocket, copy: "solutions.custom.live.1" },
+      { icon: BadgeCheck, copy: "solutions.custom.live.2" },
+    ],
+  },
+] as const;
+
+const heroChips = [
+  "-right-1 top-[30%] justify-items-end lg:-left-10 lg:right-auto lg:top-[22%] lg:justify-items-start",
+  "-bottom-4 left-3 justify-items-start lg:-bottom-5 lg:left-[18%]",
+] as const;
 
 function Home() {
-  const { t, company, industries, modules, process } = useCopy();
+  const { t } = useCopy();
 
   return (
     <SiteShell>
-      <section className="relative min-h-[100svh] overflow-hidden">
-        <img
-          src="/images/hero.jpg"
-          alt="Oceanfront stay in Cabo San Lucas at blue hour"
-          className="absolute inset-0 h-full w-full object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-bg via-bg/55 to-bg/20" />
-        <div className="relative z-10 mx-auto flex min-h-[100svh] max-w-6xl flex-col justify-end px-5 pb-16 pt-28 md:px-8 md:pb-20">
-          <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-fg/80">
-            {company.eyebrow}
-          </p>
-          <h1 className="mt-4 max-w-4xl font-display text-[2.75rem] leading-[0.95] font-medium tracking-tight md:text-7xl lg:text-8xl">
-            {company.tagline}
-          </h1>
-          <p className="mt-6 max-w-xl text-base leading-relaxed text-fg/80 md:text-lg">
-            {company.lede}
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link
-              to="/contact"
-              className="inline-flex min-h-11 items-center rounded-full bg-fg px-5 text-sm font-medium text-bg transition-transform duration-150 active:scale-[0.96]"
+      {/* 1 · Hero: headline, product screen and live events take turns together, one business at a time. */}
+      <HeroSection image="/images/dining.webp" alt="">
+        <div className="relative z-10 mx-auto grid min-h-[100svh] max-w-6xl items-center gap-14 px-5 pb-20 pt-28 md:px-8 lg:grid-cols-12 lg:gap-10 lg:pb-24">
+          <div className="lg:col-span-7">
+            <p className="rise-in font-display text-2xl font-semibold tracking-tight text-fg">
+              {t("solutions.hero.kicker")}
+            </p>
+            <h1
+              style={stagger(1)}
+              className="rise-in mt-5 font-display text-[2.75rem] leading-[0.98] font-medium tracking-tight sm:text-6xl lg:text-7xl xl:text-[5.25rem]"
             >
-              {t("cta.talk")}
-            </Link>
-            <Link
-              to="/pricing"
-              className="inline-flex min-h-11 items-center rounded-full px-5 text-sm font-medium text-fg shadow-[0_0_0_1px_color-mix(in_oklab,var(--color-fg)_28%,transparent)] transition-transform duration-150 active:scale-[0.96]"
+              {t("solutions.hero.lead")}
+              <span className="cycle italic text-accent" aria-hidden="true">
+                {solutions.map((s, i) => (
+                  <span key={s.id} style={turn(i)}>
+                    {t(k(`solutions.hero.word.${i + 1}`))}
+                  </span>
+                ))}
+              </span>
+              {" "}
+              <span className="sr-only">
+                {solutions.map((_, i) => t(k(`solutions.hero.word.${i + 1}`))).join(" ")}
+              </span>
+            </h1>
+            <p
+              style={stagger(2)}
+              className="rise-in mt-6 max-w-xl text-base leading-relaxed text-fg/80 md:text-lg"
             >
-              {t("cta.prices")}
-            </Link>
-            <a
-              href={androidApk.href}
-              download={androidApk.fileName}
-              className="inline-flex min-h-11 items-center gap-2 rounded-full px-5 text-sm font-medium text-fg shadow-[0_0_0_1px_color-mix(in_oklab,var(--color-fg)_28%,transparent)] transition-transform duration-150 active:scale-[0.96]"
-            >
-              <Download className="size-4" />
-              {t("cta.download")}
-            </a>
+              {t("solutions.hero.lede")}
+            </p>
+            <div style={stagger(3)} className="rise-in mt-8 flex flex-wrap gap-3">
+              <SpeakButton />
+              <a href="#solutions" data-magnetic className="btn-ghost btn-motion h-12">
+                <ArrowDown className="size-4" />
+                {t("solutions.hero.browse")}
+              </a>
+            </div>
           </div>
-        </div>
-      </section>
 
-      <section className="mx-auto grid max-w-6xl gap-4 px-5 py-20 md:grid-cols-2 md:px-8 md:py-28">
-        <article className="rounded-[1.75rem] bg-surface p-7 md:p-9">
-          <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-accent">
-            {t("offer.ops.kicker")}
-          </p>
-          <h2 className="mt-3 font-display text-4xl font-medium tracking-tight md:text-5xl">
-            {t("offer.ops.title")}
-          </h2>
-          <p className="mt-5 text-base leading-relaxed text-muted">
-            {t("offer.ops.body")}
-          </p>
-          <Link
-            to="/platform"
-            className="mt-6 inline-flex items-center gap-2 text-sm text-fg"
+          {/* Decorative: the catalogue below describes every product. */}
+          <div
+            style={stagger(4)}
+            className="rise-in relative min-w-0 lg:col-span-5"
+            aria-hidden="true"
           >
-            {t("offer.ops.link")} <ArrowRight className="size-4" />
-          </Link>
-        </article>
-        <article className="rounded-[1.75rem] bg-surface p-7 md:p-9">
-          <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-accent">
-            {t("offer.apps.kicker")}
-          </p>
-          <h2 className="mt-3 font-display text-4xl font-medium tracking-tight md:text-5xl">
-            {t("offer.apps.title")}
-          </h2>
-          <p className="mt-5 text-base leading-relaxed text-muted">
-            {t("offer.apps.body")}
-          </p>
-          <Link
-            to="/app"
-            className="mt-6 inline-flex items-center gap-2 text-sm text-fg"
-          >
-            {t("offer.apps.link")} <ArrowRight className="size-4" />
-          </Link>
-        </article>
-      </section>
-
-      <section className="border-t border-border">
-        <div className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-24">
-          <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-accent">
-            {t("home.demoKicker")}
-          </p>
-          <h2 className="mt-3 max-w-3xl font-display text-4xl font-medium tracking-tight md:text-5xl">
-            {t("home.demoTitle")}
-          </h2>
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-muted">
-            {t("home.demoBody")}
-          </p>
-          <div className="mt-8 overflow-hidden rounded-[1.5rem] bg-black shadow-[0_0_0_1px_var(--color-border)]">
-            <video
-              className="aspect-video w-full"
-              controls
-              playsInline
-              preload="metadata"
-              poster="/videos/rackfolio-demo.jpg"
+            <ScreenFrame
+              title={
+                <span className="cycle">
+                  {solutions.map((s, i) => (
+                    <span key={s.id} style={turn(i)}>
+                      {t(k(`solutions.${s.id}.name`))}
+                    </span>
+                  ))}
+                </span>
+              }
+              className="lg:w-[165%]"
+              liveClassName="lg:mr-[40%]"
             >
-              <source src="/videos/rackfolio-demo.mp4" type="video/mp4" />
-            </video>
-          </div>
-          <div className="mt-5 flex flex-wrap gap-5 text-sm">
-            <Link to="/demo" className="inline-flex items-center gap-2 text-fg">
-              {t("nav.demo")} <ArrowRight className="size-4" />
-            </Link>
-            <a
-              href="https://www.youtube.com/watch?v=G1ReKwM7EPs"
-              className="text-fg underline decoration-accent underline-offset-4"
-            >
-              {t("home.demoLink")}
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <section className="border-t border-border">
-        <div className="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-24">
-          <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-accent">
-            {t("home.whoKicker")}
-          </p>
-          <h2 className="mt-3 max-w-3xl font-display text-4xl font-medium tracking-tight md:text-5xl">
-            {t("home.whoTitle")}
-          </h2>
-          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {industries.map((ind) => (
-              <article
-                key={ind.id}
-                className="overflow-hidden rounded-[1.5rem] bg-surface"
+              <div className="cycle">
+                {solutions.map((s, i) => (
+                  <img
+                    key={s.id}
+                    src={s.image}
+                    alt=""
+                    style={turn(i)}
+                    className={cn(
+                      "aspect-[16/10] w-full object-cover",
+                      s.screen && "object-left-top",
+                    )}
+                  />
+                ))}
+              </div>
+            </ScreenFrame>
+            {heroChips.map((position, n) => (
+              <div
+                key={position}
+                style={stagger(n + 7)}
+                className={cn("rise-in absolute", position)}
               >
-                <img
-                  src={ind.image}
-                  alt={ind.imageAlt}
-                  className="img-frame h-40 w-full object-cover"
-                />
-                <div className="p-6">
-                  <p className="text-[11px] uppercase tracking-[0.16em] text-accent">
-                    {ind.kicker}
-                  </p>
-                  <h3 className="mt-2 font-display text-2xl font-medium">
-                    {ind.name}
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted">
-                    {ind.description}
-                  </p>
+                <div className="cycle [justify-items:inherit]">
+                  {solutions.map((s, i) => (
+                    <div key={s.id} style={turn(i)}>
+                      <LiveChip icon={s.live[n].icon} i={n}>
+                        {t(s.live[n].copy)}
+                      </LiveChip>
+                    </div>
+                  ))}
                 </div>
-              </article>
+              </div>
             ))}
           </div>
         </div>
-      </section>
 
-      <section className="border-t border-border bg-surface/40">
+        <a
+          href="#problem"
+          className="scroll-cue absolute inset-x-0 bottom-5 z-10 mx-auto hidden w-fit flex-col items-center gap-3 text-[11px] font-medium uppercase tracking-[0.2em] text-fg/70 hover:text-fg lg:flex"
+        >
+          {t("home.hero.cue")}
+          <span className="scroll-line !h-8" aria-hidden="true" />
+        </a>
+      </HeroSection>
+
+      {/* 2 · Problem → fix, one row per pain. */}
+      <ProblemFix copy="solutions.problem" />
+
+      {/* 3 · The catalogue: one editorial row per solution. */}
+      <section id="solutions" className="scroll-mt-20 border-t border-border">
         <div className="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-28">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div>
-              <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-accent">
-                {t("home.modulesKicker")}
-              </p>
-              <h2 className="mt-3 max-w-xl font-display text-4xl font-medium tracking-tight md:text-5xl">
-                {t("home.modulesTitle")}
-              </h2>
-            </div>
-            <Link
-              to="/platform"
-              className="inline-flex items-center gap-2 text-sm text-muted hover:text-fg"
-            >
-              {t("home.modulesLink")} <ArrowRight className="size-4" />
-            </Link>
-          </div>
-          <ol className="mt-12 divide-y divide-border">
-            {modules.slice(0, 4).map((mod) => (
-              <li
-                key={mod.id}
-                className="grid gap-3 py-6 md:grid-cols-12 md:items-baseline"
-              >
-                <span className="text-[12px] tabular-nums text-subtle md:col-span-1">
-                  {mod.number}
-                </span>
-                <h3 className="font-display text-2xl font-medium md:col-span-4">
-                  {mod.name}
-                </h3>
-                <p className="text-sm leading-relaxed text-muted md:col-span-7">
-                  {mod.detail}
-                </p>
+          <Title>{t("solutions.list.title")}</Title>
+
+          <ol className="mt-16 space-y-20 md:space-y-28">
+            {solutions.map((s, i) => (
+              <li key={s.id} className="grid items-center gap-8 md:grid-cols-12 md:gap-12">
+                {/* Picture repeats the title link, so keep it out of the tab order. */}
+                <Link
+                  {...s.link}
+                  tabIndex={-1}
+                  aria-hidden="true"
+                  className={cn("reveal relative block md:col-span-7", i % 2 === 1 && "md:order-2")}
+                >
+                  {s.screen ? (
+                    <ScreenFrame
+                      title={t(k(`solutions.${s.id}.name`))}
+                    >
+                      <img
+                        src={s.image}
+                        alt={t(k(`solutions.${s.id}.alt`))}
+                        loading="lazy"
+                        className="aspect-[16/10] w-full object-cover object-left-top"
+                      />
+                    </ScreenFrame>
+                  ) : (
+                    <div className="zoom-media overflow-hidden rounded-[1.75rem]">
+                      <img
+                        src={s.image}
+                        alt={t(k(`solutions.${s.id}.alt`))}
+                        loading="lazy"
+                        className="img-frame aspect-[16/10] w-full object-cover"
+                      />
+                    </div>
+                  )}
+                  {s.live.map((event, n) => (
+                    <div
+                      key={event.copy}
+                      className={cn("absolute", n === 0 ? "-right-2 top-[18%]" : "-bottom-4 left-5")}
+                    >
+                      <LiveChip icon={event.icon} i={n + i}>
+                        {t(event.copy)}
+                      </LiveChip>
+                    </div>
+                  ))}
+                </Link>
+
+                <div className="reveal md:col-span-5">
+                  <p className="flex items-baseline gap-4">
+                    <span className="font-display text-5xl font-medium leading-none text-accent/80 tabular-nums md:text-6xl">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span className="text-[12px] font-semibold uppercase tracking-[0.2em] text-fg/60">
+                      {t(k(`solutions.${s.id}.tag`))}
+                    </span>
+                  </p>
+                  <h3 className="mt-5 font-display text-3xl font-medium tracking-tight md:text-[2.75rem] md:leading-[1.05]">
+                    <Link {...s.link} className="transition-colors hover:text-accent">
+                      {t(k(`solutions.${s.id}.name`))}
+                    </Link>
+                  </h3>
+                  <p className="mt-4 text-base leading-relaxed text-fg/75">
+                    {t(k(`solutions.${s.id}.body`))}
+                  </p>
+                  <ul className="mt-6 border-t border-border">
+                    {[1, 2, 3].map((n) => (
+                      <li
+                        key={n}
+                        className="border-b border-border py-3 text-[15px] leading-snug text-fg/85"
+                      >
+                        {t(k(`solutions.${s.id}.point.${n}`))}
+                      </li>
+                    ))}
+                  </ul>
+                  <Link
+                    {...s.link}
+                    className="link-arrow mt-7 inline-flex items-center gap-2 text-sm font-medium text-fg"
+                  >
+                    {t(k(`solutions.${s.id}.cta`))}
+                    <ArrowUpRight className="size-4" />
+                  </Link>
+                </div>
               </li>
             ))}
           </ol>
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-28">
-        <PhoneSimulator />
-      </section>
-
-      <section className="border-t border-border">
-        <div className="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-28">
-          <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-accent">
-            {t("home.how")}
-          </p>
-          <h2 className="mt-3 max-w-xl font-display text-4xl font-medium tracking-tight md:text-5xl">
-            {t("home.howTitle")}
-          </h2>
-          <div className="mt-12 grid gap-8 md:grid-cols-3">
-            {process.map((step) => (
-              <article key={step.number}>
-                <p className="text-[12px] tabular-nums text-subtle">{step.number}</p>
-                <h3 className="mt-3 font-display text-2xl font-medium">
-                  {step.title}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted">
-                  {step.body}
-                </p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="relative overflow-hidden">
+      {/* 4 · One clear next step. */}
+      <section className="relative overflow-clip">
         <img
-          src="/images/hotel.jpg"
-          alt="A quiet corridor in a Los Cabos stay"
+          src="/images/villa.webp"
+          alt=""
+          loading="lazy"
           className="absolute inset-0 h-full w-full object-cover"
         />
-        <div className="absolute inset-0 bg-bg/75" />
-        <div className="relative mx-auto max-w-6xl px-5 py-24 md:px-8 md:py-32">
-          <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-accent">
-            {t("home.next")}
-          </p>
-          <h2 className="mt-3 max-w-2xl font-display text-4xl font-medium tracking-tight md:text-6xl">
-            {t("home.nextTitle")}
+        <div className="absolute inset-0 bg-bg/80" />
+        <div className="relative mx-auto max-w-4xl px-5 py-24 text-center md:px-8 md:py-36">
+          <h2 className="reveal mx-auto max-w-3xl font-display text-5xl leading-[0.98] font-medium tracking-tight md:text-7xl">
+            {t("solutions.next.title")}
           </h2>
-          <p className="mt-4 max-w-lg text-base text-fg/80">{t("home.nextBody")}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link
-              to="/contact"
-              className="inline-flex min-h-11 items-center rounded-full bg-fg px-5 text-sm font-medium text-bg"
-            >
-              {t("cta.talk")}
-            </Link>
-            <Link
-              to="/platform"
-              className="inline-flex min-h-11 items-center rounded-full px-5 text-sm font-medium text-fg shadow-[0_0_0_1px_color-mix(in_oklab,var(--color-fg)_28%,transparent)]"
-            >
-              {t("cta.software")}
-            </Link>
+          <p className="reveal mx-auto mt-6 max-w-lg text-base text-fg/80 md:text-lg">
+            {t("home.nextBody")}
+          </p>
+          <div className="mt-10 flex flex-wrap justify-center gap-3">
+            <SpeakButton />
           </div>
         </div>
       </section>

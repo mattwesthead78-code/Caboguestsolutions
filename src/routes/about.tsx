@@ -1,25 +1,25 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageIntro, SiteShell } from "@/components/site-shell";
+import { whatsapp } from "@/lib/content";
 import { useCopy } from "@/lib/use-copy";
 
 export const Route = createFileRoute("/about")({ component: About });
 
 function About() {
-  const { t, company, contacts, process } = useCopy();
+  const { t, company, process } = useCopy();
 
   return (
     <SiteShell>
       <PageIntro
-        kicker={t("page.about.kicker")}
         title={t("page.about.title")}
         lede={t("page.about.lede")}
       />
 
       <section className="mx-auto max-w-6xl px-5 pb-8 md:px-8">
-        <div className="overflow-hidden rounded-[1.75rem]">
+        <div className="reveal zoom-media rounded-[1.75rem]">
           <img
-            src="/images/hero.jpg"
-            alt="Cabo San Lucas at blue hour"
+            src="/images/hero.webp"
+            alt={t("alt.about")}
             className="img-frame h-[260px] w-full object-cover md:h-[400px]"
           />
         </div>
@@ -27,10 +27,10 @@ function About() {
 
       <section className="mx-auto max-w-6xl px-5 py-16 md:px-8">
         <div className="grid gap-10 md:grid-cols-12">
-          <h2 className="font-display text-3xl font-medium tracking-tight md:col-span-4 md:text-4xl">
+          <h2 className="reveal font-display text-3xl font-medium tracking-tight md:col-span-4 md:text-4xl">
             {company.slogan}
           </h2>
-          <p className="text-base leading-relaxed text-muted md:col-span-8 md:text-lg">
+          <p className="reveal max-w-[38rem] text-base leading-relaxed text-muted md:col-span-8 md:text-lg">
             {company.engineering} {t("page.about.close")}
           </p>
         </div>
@@ -38,40 +38,43 @@ function About() {
 
       <section className="border-y border-border">
         <div className="mx-auto max-w-6xl px-5 py-16 md:px-8">
-          <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-accent">
-            {t("page.about.founders")}
-          </p>
-          <div className="mt-8 grid gap-4 md:grid-cols-2">
-            {contacts.map((c) => (
-              <article
-                key={c.id}
-                className="rounded-[1.5rem] bg-surface p-7 md:p-8"
-              >
-                <div className="flex size-14 items-center justify-center rounded-full bg-raised font-display text-2xl">
-                  {c.name[0]}
-                </div>
-                <h3 className="mt-5 font-display text-3xl font-medium">{c.name}</h3>
-                <p className="mt-1 text-[12px] uppercase tracking-[0.16em] text-accent">
-                  {c.role}
-                </p>
-                <p className="mt-4 text-sm leading-relaxed text-muted">{c.bio}</p>
-                <a
-                  href={c.wa}
-                  className="mt-6 inline-block text-sm text-fg underline decoration-border underline-offset-4 hover:decoration-fg"
+          <h2 className="reveal font-display text-3xl font-medium tracking-tight md:text-4xl">
+            {t("page.about.team")}
+          </h2>
+          <article
+            data-spotlight
+            className="reveal mt-8 grid gap-6 rounded-[1.5rem] bg-surface p-7 md:grid-cols-12 md:gap-10 md:p-10"
+          >
+            <h3 className="font-display text-2xl font-medium tracking-tight md:col-span-5 md:text-3xl">
+              {t("team.title")}
+            </h3>
+            <div className="md:col-span-7">
+              <p className="text-base leading-relaxed text-muted">{t("team.body")}</p>
+              <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+                <Link
+                  to="/contact"
+                  data-magnetic
+                  className="btn-motion inline-flex min-h-11 items-center rounded-full bg-fg px-5 text-sm font-medium text-bg hover:bg-accent hover:text-accent-fg"
                 >
-                  WhatsApp {c.phone}
+                  {t("cta.talk")}
+                </Link>
+                <a
+                  href={whatsapp.href} target="_blank" rel="noopener noreferrer"
+                  className="inline-flex min-h-11 items-center text-sm text-fg underline decoration-border underline-offset-4 hover:decoration-fg"
+                >
+                  WhatsApp {whatsapp.phone}
                 </a>
-              </article>
-            ))}
-          </div>
+              </div>
+            </div>
+          </article>
         </div>
       </section>
 
       <section className="mx-auto max-w-6xl px-5 py-16 md:px-8">
-        <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-accent">
+        <h2 className="reveal font-display text-3xl font-medium tracking-tight md:text-4xl">
           {t("page.about.approach")}
-        </p>
-        <div className="mt-8 grid gap-10 md:grid-cols-3">
+        </h2>
+        <div className="reveal-group mt-8 grid gap-10 md:grid-cols-3">
           {process.map((step) => (
             <article key={step.number}>
               <p className="text-[12px] tabular-nums text-subtle">{step.number}</p>

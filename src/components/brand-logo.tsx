@@ -65,7 +65,7 @@ export function BrandLogo({
       ) : (
         <span className="flex flex-col leading-none">
           <span className="font-display text-[1.25rem] font-medium">CaboGuest</span>
-          <span className="mt-1 hidden text-[9px] font-medium uppercase tracking-[0.22em] text-muted sm:inline">
+          <span className="mt-1 hidden text-[11px] font-medium uppercase tracking-[0.14em] text-fg/80 sm:inline">
             Solutions
           </span>
         </span>

@@ -1,8 +1,6 @@
 export const company = {
   name: "CaboGuest Solutions",
   short: "CaboGuest",
-  location: "Cabo San Lucas",
-  region: "Los Cabos, Mexico",
   product: "RackFolio",
   guestApp: "CaboGuest",
 } as const;
@@ -13,26 +11,22 @@ export const androidApk = {
   version: "1.5",
 } as const;
 
-export const contacts = [
-  {
-    id: "fabi",
-    name: "Fabi",
-    role: "Co-Founder · Technology",
-    phone: "+591 64520607",
-    wa: "https://wa.me/59164520607",
-    bio: "Builds RackFolio and the guest apps. Fabi shapes the software for each house — rooms, tables, roles, payments, and the awkward thing you still do on paper.",
-  },
-  {
-    id: "matt",
-    name: "Matt",
-    role: "Co-Founder · Partnerships",
-    phone: "+591 62663652",
-    wa: "https://wa.me/59162663652",
-    bio: "Sits with owners and GMs until the day-to-day is honest. Matt makes sure the build matches the desk, not a sales deck.",
-  },
+export const guestApk = {
+  href: "/downloads/CaboGuestSolutions_v3.apk",
+  fileName: "CaboGuest.apk",
+} as const;
+
+export const email ="caboguestsolutions@gmail.com";
+
+export const lines = [
+  { id: "sales", phone: "+591 73570588", href: "https://wa.me/59173570588" },
+  { id: "dev", phone: "+591 73570588", href: "https://wa.me/59173570588" },
 ] as const;
 
-export type IndustryId = "hotel" | "restaurant" | "villa" | "yacht";
+// Sales answers first contact, so the generic WhatsApp buttons go there.
+export const whatsapp = lines[0];
+
+export type IndustryId = "hotel" | "restaurant" | "villa" | "bar";
 
 export type Industry = {
   id: IndustryId;
@@ -49,13 +43,13 @@ export type Industry = {
 export const industries: Industry[] = [
   {
     id: "hotel",
-    name: "Hotels & stays",
+    name: "Hotels & Stays",
     short: "Hotels",
     kicker: "Rooms, beds, a real desk",
     description:
       "Hostels, inns, boutique hotels. RackFolio is the board: who's in, what's dirty, who got paid. Not a 400-key palace system.",
-    image: "/images/hotel.jpg",
-    imageAlt: "Hotel corridor opening toward the sea in Los Cabos",
+    image: "/images/hotel.webp",
+    imageAlt: "Hotel corridor opening toward the sea",
     suite: "Room status, check-in, housekeeping, night audit.",
     sample: "A 22-room hotel with breakfast and two housekeepers.",
   },
@@ -66,34 +60,34 @@ export const industries: Industry[] = [
     kicker: "Tables, tickets, the pass",
     description:
       "Reservations, the floor, who is on, how you take money. Same engine as the hotel desk — cut for a dining room.",
-    image: "/images/dining.jpg",
-    imageAlt: "A set dining table at dusk in Los Cabos",
+    image: "/images/dining.webp",
+    imageAlt: "A set dining table at dusk",
     suite: "Covers, staff time, payments, a close of service.",
     sample: "A 40-cover room with a terrace and two evening shifts.",
   },
   {
-    id: "villa",
-    name: "Villas & homes",
-    short: "Villas",
-    kicker: "Few keys, many hats",
+    id: "bar",
+    name: "Bars & Cafés",
+    short: "Bars",
+    kicker: "Tabs, rounds, a busy counter",
     description:
-      "The owner is often the night shift. We keep it small: who's in, what's due, what the next person needs to know — plus a guest app for the house.",
-    image: "/images/villa.jpg",
-    imageAlt: "Villa terrace looking out to an infinity pool",
-    suite: "Simple board, guest app, staff PIN, handover notes.",
-    sample: "A four-villa compound with a shared pool and a cook.",
+      "Tabs, rounds, happy hour and a busy counter. Staff clock in with a PIN, and the drawer closes clean at the end of the night.",
+    image: "/images/bar.webp",
+    imageAlt: "A warmly lit bar counter with bottles on the shelves behind it",
+    suite: "Tabs, staff time, cash and QR, close of shift.",
+    sample: "A beach bar with a morning café and two evening bartenders.",
   },
   {
-    id: "yacht",
-    name: "Yachts & days",
-    short: "Yachts",
-    kicker: "A boat, a clock, a crew",
+    id: "villa",
+    name: "Custom",
+    short: "Custom",
+    kicker: "Few keys, many hats",
     description:
-      "Charters, transfers, a crew that turns around fast. RackFolio holds the day; the guest app holds the briefing, the weather, the next stop.",
-    image: "/images/yacht.jpg",
-    imageAlt: "A day yacht off the Cabo coast",
-    suite: "Bookings, crew time, guest briefing on their phone.",
-    sample: "A six-hour sunset run with a captain and a deckhand.",
+      "The owner is often the night shift. We keep it simple: who's in, what's due, what the next person needs to know — plus a guest app for the house.",
+    image: "/images/villa.webp",
+    imageAlt: "Villa terrace looking out to an infinity pool",
+    suite: "No matter what you run, we make it work smoothly.",
+    sample: "A four-villa compound with a shared pool and a cook.",
   },
 ];
 
@@ -136,7 +130,7 @@ export const modules: Module[] = [
     name: "Laundry & linen",
     summary: "The things that walk",
     detail:
-      "Towels, sheets, uniforms. Matched to rooms or a service, wash-dry-iron, or a ticket to an outside laundry. Small, because this is where money leaks.",
+      "Towels, sheets, uniforms. Matched to rooms or a service, wash-dry-iron, or a ticket to an outside laundry. Tracked closely, because this is where money leaks.",
   },
   {
     id: "staff",
@@ -307,11 +301,9 @@ export const customizations = [
 
 export const nav = [
   { to: "/", label: "Home" },
+  { to: "/rackfolio", label: "RackFolio" },
   { to: "/platform", label: "Software" },
-  { to: "/demo", label: "Demo" },
   { to: "/pricing", label: "Prices" },
-  { to: "/app", label: "App" },
-  { to: "/work", label: "Walkthrough" },
   { to: "/about", label: "About" },
   { to: "/contact", label: "Contact" },
 ] as const;

@@ -25,29 +25,6 @@ export const localeMeta: Record<
   zh: { name: "Chinese", native: "中文", html: "zh-CN" },
 };
 
-const STORAGE_KEY = "caboguest-locale";
-
-function isLocale(value: string | null): value is Locale {
-  return !!value && (locales as readonly string[]).includes(value);
-}
-
-function detectLocale(): Locale {
-  if (typeof window === "undefined") return "en";
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (isLocale(saved)) return saved;
-  } catch {
-    /* ignore */
-  }
-  const nav = navigator.language.toLowerCase();
-  if (nav.startsWith("es")) return "es";
-  if (nav.startsWith("pt")) return "pt";
-  if (nav.startsWith("fr")) return "fr";
-  if (nav.startsWith("de")) return "de";
-  if (nav.startsWith("zh")) return "zh";
-  return "en";
-}
-
 type I18nValue = {
   locale: Locale;
   setLocale: (next: Locale) => void;
@@ -56,12 +33,14 @@ type I18nValue = {
 
 const I18nContext = createContext<I18nValue | null>(null);
 
-export function I18nProvider({ children }: { children: ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>("en");
-
-  useEffect(() => {
-    setLocaleState(detectLocale());
-  }, []);
+export function I18nProvider({
+  initialLocale,
+  children,
+}: {
+  initialLocale: Locale;
+  children: ReactNode;
+}) {
+  const [locale, setLocaleState] = useState<Locale>(initialLocale);
 
   useEffect(() => {
     document.documentElement.lang = localeMeta[locale].html;
@@ -69,11 +48,8 @@ export function I18nProvider({ children }: { children: ReactNode }) {
 
   const setLocale = useCallback((next: Locale) => {
     setLocaleState(next);
-    try {
-      localStorage.setItem(STORAGE_KEY, next);
-    } catch {
-      /* ignore */
-    }
+    // Read by the server on the next request, so the first paint is already in this language.
+    document.cookie = `caboguest-locale=${next}; path=/; max-age=31536000; samesite=lax`;
   }, []);
 
   const t = useCallback(

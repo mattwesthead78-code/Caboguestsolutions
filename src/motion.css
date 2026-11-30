@@ -1,0 +1,716 @@
+/* ─────────────────────────────────────────────────────────────
+   Motion system, ported from the TheMomentProjekt homepage and
+   retinted with the house palette (teal accent, logo gold, cream).
+   The global reduced-motion rule in styles.css still applies.
+   ───────────────────────────────────────────────────────────── */
+
+:root {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --gold: #c9a36a;
+  --teal-deep: #2a8a8a;
+  --spot: color-mix(in oklab, var(--color-accent) 18%, transparent);
+  --glass-blur: blur(22px) saturate(160%);
+}
+
+/* The ambient light and grain sit behind the page, so the body stays transparent (html keeps the colour). */
+body {
+  background: transparent;
+}
+
+/* ─── Atmosphere: drifting ambient light, static film grain ─── */
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: -20%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(40vmax 40vmax at 88% 8%, color-mix(in oklab, var(--color-accent) 20%, transparent), transparent 70%),
+    radial-gradient(34vmax 34vmax at 6% 46%, color-mix(in oklab, var(--gold) 11%, transparent), transparent 70%),
+    radial-gradient(30vmax 30vmax at 70% 92%, color-mix(in oklab, var(--teal-deep) 16%, transparent), transparent 70%);
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.08;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 240px 240px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body::before {
+    animation: ambient-drift 38s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes ambient-drift {
+  to {
+    transform: translate(-3%, 2.5%) rotate(5deg) scale(1.08);
+  }
+}
+
+/* ─── Load-in: blur-rise with a stagger from --i ─── */
+
+@media (prefers-reduced-motion: no-preference) {
+  .rise-in {
+    animation: rise-in 900ms var(--ease-out) both;
+    animation-delay: calc(var(--i, 0) * 110ms);
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    translate: 0 1.25rem;
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    translate: none;
+    filter: none;
+  }
+}
+
+/* ─── Scroll reveal: CSS-only, never hides content where view timelines are unsupported ─── */
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal,
+    .reveal-group > * {
+      animation: reveal-in linear both;
+      animation-timeline: view();
+      animation-range: entry calc(var(--i, 0) * 12%) entry calc(55% + var(--i, 0) * 12%);
+    }
+
+    .reveal-group > :nth-child(2) {
+      --i: 1;
+    }
+
+    .reveal-group > :nth-child(3) {
+      --i: 2;
+    }
+
+    .reveal-group > :nth-child(n + 4) {
+      --i: 3;
+    }
+
+    /* Headings come into focus as well as rising. */
+    h2.reveal,
+    .reveal-group > h2 {
+      animation-name: rise-in;
+    }
+  }
+}
+
+/* Animates `translate`, not `transform`, so revealed elements keep their own hover transforms. */
+@keyframes reveal-in {
+  from {
+    opacity: 0;
+    translate: 0 1.5rem;
+  }
+  to {
+    opacity: 1;
+    translate: none;
+  }
+}
+
+/* ─── Photo hero: settles in on load, drifts slower than the page on scroll ─── */
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-photo {
+    animation: hero-settle 2.4s var(--ease-out) both;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .hero-photo {
+      animation:
+        hero-settle 2.4s var(--ease-out) both,
+        hero-parallax linear both;
+      animation-timeline: auto, scroll(root);
+      animation-range: normal, 0 100vh;
+    }
+  }
+}
+
+@keyframes hero-settle {
+  from {
+    scale: 1.08;
+    filter: blur(6px) brightness(0.7);
+  }
+}
+
+@keyframes hero-parallax {
+  to {
+    translate: 0 18%;
+  }
+}
+
+/* ─── Hero headline: one word swaps for the next, in place. CSS only, so it renders the same on the server. ─── */
+
+.word-rotator {
+  display: grid;
+}
+
+.word-rotator > span {
+  grid-area: 1 / 1;
+  font-style: italic;
+}
+
+/* Without motion, only the first word shows. */
+.word-rotator > span:not(:first-child) {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .word-rotator > span {
+    animation: word-cycle 10s var(--ease-out) infinite both;
+    animation-delay: calc(var(--w, 0) * 2.5s);
+  }
+}
+
+@keyframes word-cycle {
+  0% {
+    opacity: 0;
+    translate: 0 0.35em;
+    filter: blur(10px);
+  }
+  5%,
+  22% {
+    opacity: 1;
+    translate: none;
+    filter: none;
+  }
+  27%,
+  100% {
+    opacity: 0;
+    translate: 0 -0.3em;
+    filter: blur(10px);
+  }
+}
+
+/* ─── Cycle: five stacked items take turns, 3s each. Every .cycle on a page stays in step. ─── */
+
+.cycle {
+  display: grid;
+}
+
+.cycle > * {
+  grid-area: 1 / 1;
+}
+
+/* Without motion, only the first item shows. */
+.cycle > *:not(:first-child) {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cycle > * {
+    animation: cycle-five 15s var(--ease-out) infinite both;
+    animation-delay: calc(var(--w, 0) * 3s);
+  }
+}
+
+@keyframes cycle-five {
+  0% {
+    opacity: 0;
+    translate: 0 0.35em;
+    filter: blur(10px);
+  }
+  4%,
+  18% {
+    opacity: 1;
+    translate: none;
+    filter: none;
+  }
+  22%,
+  100% {
+    opacity: 0;
+    translate: 0 -0.3em;
+    filter: blur(10px);
+  }
+}
+
+/* The hero's pause button stops everything that changes by itself. */
+[data-paused] :is(.cycle > *, .word-rotator > span, .live-chip) {
+  animation-play-state: paused;
+}
+
+/* ─── Hero product frame: the real screen in glass, with live events floating over it ─── */
+
+.hero-frame {
+  overflow: hidden;
+  border-radius: 1.25rem;
+  background: color-mix(in oklab, var(--color-surface) 72%, transparent);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, var(--color-fg) 16%, transparent),
+    0 0 0 1px var(--color-border-strong),
+    0 50px 100px -40px rgb(0 0 0 / 0.75);
+}
+
+.live-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.5rem 0.875rem 0.5rem 0.5rem;
+  border-radius: 9999px;
+  white-space: nowrap;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--color-fg);
+  background: color-mix(in oklab, var(--color-bg) 92%, transparent);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, var(--color-fg) 14%, transparent),
+    0 0 0 1px var(--color-border-strong),
+    0 18px 36px -18px rgb(0 0 0 / 0.7);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .live-chip {
+    animation: chip-float 5s ease-in-out infinite alternate;
+    animation-delay: calc(var(--i, 0) * -1.3s);
+  }
+}
+
+@keyframes chip-float {
+  to {
+    transform: translateY(-7px);
+  }
+}
+
+/* ─── Gradient mesh: three slow light sources behind page intros ─── */
+
+.mesh {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  mask-image: linear-gradient(to bottom, #000 55%, transparent);
+}
+
+.mesh span {
+  position: absolute;
+  width: 55vmax;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  will-change: transform;
+}
+
+.mesh span:nth-child(1) {
+  top: -35%;
+  right: -12%;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--color-accent) 30%, transparent), transparent);
+}
+
+.mesh span:nth-child(2) {
+  top: 5%;
+  left: -20%;
+  width: 45vmax;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--gold) 16%, transparent), transparent);
+}
+
+.mesh span:nth-child(3) {
+  bottom: -45%;
+  left: 30%;
+  width: 40vmax;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--teal-deep) 24%, transparent), transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mesh span:nth-child(1) {
+    animation: mesh-a 26s ease-in-out infinite alternate;
+  }
+
+  .mesh span:nth-child(2) {
+    animation: mesh-b 32s ease-in-out infinite alternate;
+  }
+
+  .mesh span:nth-child(3) {
+    animation: mesh-c 22s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes mesh-a {
+  to {
+    transform: translate(-18%, 14%) scale(1.15);
+  }
+}
+
+@keyframes mesh-b {
+  to {
+    transform: translate(24%, -10%) scale(0.9);
+  }
+}
+
+@keyframes mesh-c {
+  to {
+    transform: translate(-20%, -22%) scale(1.2);
+  }
+}
+
+/* ─── Buttons: lift on hover, sink when pressed, drift toward the pointer ([data-magnetic]) ─── */
+
+.btn-motion {
+  transition:
+    background-color 220ms var(--ease-out),
+    color 220ms var(--ease-out),
+    box-shadow 220ms var(--ease-out),
+    transform 220ms var(--ease-out),
+    scale 120ms var(--ease-out),
+    translate 320ms var(--ease-out);
+}
+
+.btn-motion:hover {
+  box-shadow: 0 18px 32px -14px rgb(0 0 0 / 0.6);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn-motion:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.btn-motion:active {
+  scale: 0.97;
+}
+
+/* Frosted outline button. */
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 1.25rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-fg);
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--color-fg) 10%, transparent),
+    color-mix(in oklab, var(--color-fg) 3%, transparent)
+  );
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, var(--color-fg) 18%, transparent),
+    0 0 0 1px color-mix(in oklab, var(--color-fg) 24%, transparent);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+
+.btn-ghost:hover {
+  background: color-mix(in oklab, var(--color-fg) 14%, transparent);
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, var(--color-fg) 24%, transparent),
+    0 0 0 1px color-mix(in oklab, var(--color-fg) 40%, transparent),
+    0 18px 32px -16px color-mix(in oklab, var(--color-accent) 50%, transparent);
+}
+
+.link-arrow {
+  min-height: 2rem;
+}
+
+.btn-ghost svg,
+.link-arrow svg {
+  transition: transform 220ms var(--ease-out);
+}
+
+.btn-ghost:hover svg,
+.link-arrow:hover svg {
+  transform: translateX(3px);
+}
+
+/* ─── Spotlight: a soft accent glow that follows the pointer across a card ─── */
+
+[data-spotlight] {
+  position: relative;
+  isolation: isolate;
+  transition: box-shadow 400ms var(--ease-out);
+}
+
+[data-spotlight]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(18rem circle at var(--sx, 50%) var(--sy, 50%), var(--spot), transparent 65%);
+  opacity: 0;
+  transition: opacity 400ms var(--ease-out);
+}
+
+@media (hover: hover) {
+  [data-spotlight]:hover::after {
+    opacity: 1;
+  }
+
+  [data-spotlight]:hover {
+    box-shadow: 0 0 0 1px color-mix(in oklab, var(--color-accent) 30%, transparent);
+  }
+}
+
+/* Card photos ease in a touch on hover. */
+.zoom-media {
+  overflow: hidden;
+}
+
+.zoom-media img {
+  transition: scale 900ms var(--ease-out);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .zoom-media:hover img {
+    scale: 1.05;
+  }
+}
+
+/* ─── Swap: a fresh image comes into focus (portfolio viewer) ─── */
+
+@media (prefers-reduced-motion: no-preference) {
+  .swap-in {
+    animation: swap-in 600ms var(--ease-out) both;
+  }
+}
+
+@keyframes swap-in {
+  from {
+    opacity: 0;
+    scale: 1.02;
+    filter: blur(6px);
+  }
+}
+
+/* ─── Scroll cue: a line that keeps drawing itself, gone once the page moves ─── */
+
+.scroll-line {
+  position: relative;
+  width: 1px;
+  height: 3rem;
+  background: var(--color-border-strong);
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scroll-line::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--color-accent);
+    animation: scroll-line 2.4s var(--ease-out) infinite;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .scroll-cue {
+      animation: scroll-cue-out linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 240px;
+    }
+  }
+}
+
+@keyframes scroll-line {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  45% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  55% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+
+@keyframes scroll-cue-out {
+  to {
+    opacity: 0;
+    translate: 0 1rem;
+  }
+}
+
+/* ─── Nav underline that draws in from the left ─── */
+
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 1px;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 300ms var(--ease-out);
+}
+
+.nav-link:hover::after,
+.nav-link[data-active]::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* ─── Mobile menu: fades in, links rise one after another ─── */
+
+.menu-panel {
+  transition:
+    opacity 280ms var(--ease-out),
+    visibility 280ms;
+}
+
+.menu-panel:not([data-open]) {
+  opacity: 0;
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .menu-panel nav > * {
+    transition:
+      opacity 360ms var(--ease-out),
+      transform 360ms var(--ease-out);
+    transition-delay: calc(var(--i, 0) * 50ms + 80ms);
+  }
+
+  .menu-panel:not([data-open]) nav > * {
+    opacity: 0;
+    transform: translateY(1rem);
+    transition-delay: 0ms;
+  }
+}
+
+/* ─── Footer: live pulse, giant wordmark, back-to-top arrow ─── */
+
+.pulse-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--color-accent);
+  box-shadow: 0 0 0 0 color-mix(in oklab, var(--color-accent) 50%, transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pulse-dot {
+    animation: pulse 2.4s ease-out infinite;
+  }
+}
+
+@keyframes pulse {
+  70% {
+    box-shadow: 0 0 0 0.5rem transparent;
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+.giant {
+  container-type: inline-size;
+  overflow: hidden;
+  user-select: none;
+}
+
+.giant-mark {
+  font-family: var(--font-display);
+  font-size: 12cqi;
+  font-weight: 500;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in oklab, var(--color-fg) 85%, transparent),
+    color-mix(in oklab, var(--color-fg) 4%, transparent) 85%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .top-link:hover svg {
+    animation: arrow-up 900ms var(--ease-out) infinite;
+  }
+}
+
+@keyframes arrow-up {
+  0% {
+    translate: 0 0;
+    opacity: 1;
+  }
+  45% {
+    translate: 0 -0.5rem;
+    opacity: 0;
+  }
+  46% {
+    translate: 0 0.5rem;
+    opacity: 0;
+  }
+  100% {
+    translate: 0 0;
+    opacity: 1;
+  }
+}
+
+/* ─── First-visit intro: the logo, then the page ─── */
+
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  background: var(--color-bg);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-intro] .intro {
+    visibility: visible;
+    animation: intro-out 600ms var(--ease-out) 1150ms forwards;
+  }
+
+  :root[data-intro] .intro-mark {
+    animation: rise-in 800ms var(--ease-out) 120ms both;
+  }
+
+  /* The hero waits for the intro to leave. */
+  :root[data-intro] .rise-in {
+    animation-delay: calc(var(--i, 0) * 110ms + 1.4s);
+  }
+}
+
+@keyframes intro-out {
+  to {
+    opacity: 0;
+    translate: 0 -2%;
+    visibility: hidden;
+  }
+}
+
+/* ─── Tilt: a figure leans toward the pointer (set up by components/pointer.tsx) ─── */
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  [data-tilt] {
+    transform: perspective(900px) rotateY(var(--rx, 0deg)) rotateX(var(--ry, 0deg));
+    transition: transform 600ms var(--ease-out);
+  }
+}
