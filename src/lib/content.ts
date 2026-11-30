@@ -23,6 +23,14 @@ export const lines = [
   { id: "dev", phone: "+591 73570588", href: "https://wa.me/59173570588" },
 ] as const;
 
+export const socials = [
+  { id: "youtube", label: "YouTube", href: "https://www.youtube.com/@CaboGuestSolutions" },
+  { id: "instagram", label: "Instagram", href: "https://www.instagram.com/caboguestsolutions" },
+  { id: "tiktok", label: "TikTok", href: "https://www.tiktok.com/@caboguestsolution0" },
+  { id: "facebook", label: "Facebook", href: "https://www.facebook.com/profile.php?id=61595364815606" },
+  { id: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/in/caboguest-solutions-993a9944a/" },
+] as const;
+
 // Sales answers first contact, so the generic WhatsApp buttons go there.
 export const whatsapp = lines[0];
 

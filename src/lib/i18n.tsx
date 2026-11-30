@@ -102,9 +102,10 @@ export function Flag({
       ) : null}
       {locale === "pt" ? (
         <>
-          <rect width="21" height="15" fill="#009B3A" />
-          <polygon points="10.5,2.2 18.4,7.5 10.5,12.8 2.6,7.5" fill="#FFDF00" />
-          <circle cx="10.5" cy="7.5" r="2.4" fill="#002776" />
+          <rect width="21" height="15" fill="#DA291C" />
+          <rect width="8.4" height="15" fill="#046A38" />
+          <circle cx="8.4" cy="7.5" r="2.7" fill="#FFE900" />
+          <rect x="7.3" y="6.1" width="2.2" height="2.6" rx="0.5" fill="#fff" stroke="#DA291C" strokeWidth="0.6" />
         </>
       ) : null}
       {locale === "fr" ? (
