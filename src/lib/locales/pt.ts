@@ -116,6 +116,7 @@ export const pt: Record<MessageKey, string> = {
   "cta.download": "Baixar o app",
   "chrome.navigate": "Páginas",
   "chrome.direct": "WhatsApp",
+  "chrome.email": "E-mail",
   "chrome.native": "RackFolio · Rápido de propósito",
   "chrome.language": "Idioma",
   "chrome.skip": "Pular para o conteúdo",

@@ -38,7 +38,7 @@ function ProductSelect({ active }: { active: ProductId }) {
   return (
     <nav
       aria-label={t("solutions.list.kicker")}
-      className="rise-in mb-10 inline-flex max-w-full overflow-x-auto rounded-full p-1 shadow-[0_0_0_1px_var(--color-border-strong)]"
+      className="rise-in mb-10 flex w-full max-w-full md:inline-flex md:w-auto overflow-x-auto rounded-full bg-surface/60 p-1.5 shadow-[0_0_0_1px_var(--color-border-strong)]"
     >
       {products.map((p) => (
         <Link
@@ -49,8 +49,8 @@ function ProductSelect({ active }: { active: ProductId }) {
           resetScroll={false}
           aria-current={p.id === active ? "page" : undefined}
           className={cn(
-            "whitespace-nowrap rounded-full px-4 py-2.5 text-[12px] font-medium uppercase tracking-[0.16em] transition-colors duration-200 md:px-5",
-            p.id === active ? "bg-fg text-bg" : "text-fg/65 hover:text-fg",
+            "flex-1 whitespace-nowrap rounded-full px-2 py-3 text-center text-[12px] font-semibold uppercase tracking-[0.06em] transition-colors duration-200 md:flex-none md:px-8 md:py-4 md:text-[16px] md:tracking-[0.12em]",
+            p.id === active ? "bg-fg text-bg" : "text-fg/90 hover:bg-fg/10 hover:text-fg",
           )}
         >
           {t(k(`solutions.${p.id}.name`))}
@@ -332,9 +332,6 @@ function Platform() {
               {t("cta.prices")}
             </Link>
           </div>
-          <p className="mt-4 text-[12px] uppercase tracking-[0.16em] text-subtle">
-            {t("chrome.direct")} · {whatsapp.phone}
-          </p>
         </div>
       </section>
     </SiteShell>

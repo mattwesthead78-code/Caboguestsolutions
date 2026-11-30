@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { BrandLogo } from "@/components/brand-logo";
-import { whatsapp } from "@/lib/content";
+import { email, whatsapp } from "@/lib/content";
 import { useCopy } from "@/lib/use-copy";
 
 export function SiteFooter() {
@@ -42,6 +42,15 @@ export function SiteFooter() {
           >
             {whatsapp.phone}
           </a>
+          <p className="mt-8 text-[11px] font-medium uppercase tracking-[0.18em] text-subtle">
+            {t("chrome.email")}
+          </p>
+          <a
+            href={`mailto:${email}`}
+            className="nav-link mt-3 inline-block py-1 text-sm text-muted transition-colors hover:text-fg"
+          >
+            {email}
+          </a>
         </div>
       </div>
       <div className="mx-auto flex max-w-6xl flex-col gap-2 border-t border-border px-5 py-5 text-[11px] uppercase tracking-[0.16em] text-subtle md:flex-row md:justify-between md:px-8">
@@ -51,7 +60,7 @@ export function SiteFooter() {
         </Link>
       </div>
       <div className="giant reveal mx-auto max-w-6xl px-5 md:px-8" aria-hidden="true">
-        <p className="giant-mark -mb-[0.04em]">Cabo Guest Solutions</p>
+        <p className="giant-mark">CaboGuestSolutions</p>
       </div>
     </footer>
   );

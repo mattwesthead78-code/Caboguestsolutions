@@ -62,7 +62,7 @@ function About() {
                   href={whatsapp.href} target="_blank" rel="noopener noreferrer"
                   className="inline-flex min-h-11 items-center text-sm text-fg underline decoration-border underline-offset-4 hover:decoration-fg"
                 >
-                  WhatsApp {whatsapp.phone}
+                  WhatsApp
                 </a>
               </div>
             </div>

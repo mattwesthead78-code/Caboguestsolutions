@@ -24,7 +24,7 @@ function Privacy() {
             {lines.map((l) => (
               <span key={l.id}>
                 {" · "}
-                <a href={l.href} target="_blank" rel="noopener noreferrer">{l.phone}</a>
+                <a href={l.href} target="_blank" rel="noopener noreferrer">WhatsApp ({l.id === "sales" ? "Commercial" : "Technical"})</a>
               </span>
             ))}
           </p>

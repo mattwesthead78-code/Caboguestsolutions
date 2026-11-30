@@ -16,7 +16,7 @@ export const guestApk = {
   fileName: "CaboGuest.apk",
 } as const;
 
-export const email ="caboguestsolutions@gmail.com";
+export const email = "info@caboguestsolutions.com";
 
 export const lines = [
   { id: "sales", phone: "+591 73570588", href: "https://wa.me/59173570588" },

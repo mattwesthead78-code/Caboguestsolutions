@@ -116,6 +116,7 @@ export const zh: Record<MessageKey, string> = {
   "cta.download": "下载 App",
   "chrome.navigate": "页面",
   "chrome.direct": "WhatsApp",
+  "chrome.email": "邮箱",
   "chrome.native": "RackFolio · 为速度而生",
   "chrome.language": "语言",
   "chrome.skip": "跳到主要内容",

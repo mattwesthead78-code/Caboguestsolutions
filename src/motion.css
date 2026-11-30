@@ -629,15 +629,17 @@ body::after {
 
 .giant-mark {
   font-family: var(--font-display);
-  font-size: 12cqi;
+  font-size: 13.4cqi;
   font-weight: 500;
-  line-height: 0.9;
+  line-height: 1;
+  /* room for descenders so .giant's overflow never cuts the letters */
+  padding-bottom: 0.08em;
   letter-spacing: -0.04em;
   white-space: nowrap;
   background: linear-gradient(
     to bottom,
     color-mix(in oklab, var(--color-fg) 85%, transparent),
-    color-mix(in oklab, var(--color-fg) 4%, transparent) 85%
+    color-mix(in oklab, var(--color-fg) 35%, transparent)
   );
   -webkit-background-clip: text;
   background-clip: text;

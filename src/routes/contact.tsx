@@ -60,7 +60,7 @@ function Contact() {
                           {t(`contact.role.${line.id}`)}
                         </span>
                         <span className="block text-sm tabular-nums text-muted">
-                          WhatsApp {line.phone}
+                          WhatsApp
                         </span>
                       </span>
                       <ArrowRight

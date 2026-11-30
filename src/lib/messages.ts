@@ -120,6 +120,7 @@ export const en = {
   "cta.download": "Download the app",
   "chrome.navigate": "Pages",
   "chrome.direct": "WhatsApp",
+  "chrome.email": "Email",
   "chrome.native": "RackFolio · Fast on purpose",
   "chrome.language": "Language",
   "chrome.skip": "Skip to content",
