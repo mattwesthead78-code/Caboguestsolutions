@@ -95,10 +95,9 @@ export function Flag({
       ) : null}
       {locale === "es" ? (
         <>
-          <rect width="7" height="15" fill="#006847" />
-          <rect x="7" width="7" height="15" fill="#fff" />
-          <rect x="14" width="7" height="15" fill="#CE1126" />
-          <circle cx="10.5" cy="7.5" r="1.6" fill="#C9A36A" />
+          <rect width="21" height="15" fill="#AA151B" />
+          <rect y="3.75" width="21" height="7.5" fill="#F1BF00" />
+          <rect x="4.6" y="5.6" width="2.6" height="3.4" rx="0.6" fill="#AA151B" />
         </>
       ) : null}
       {locale === "pt" ? (
