@@ -203,6 +203,11 @@ body::after {
   grid-area: 1 / 1;
 }
 
+/* Words drawn from data-word stay out of the page text (see the home H1). */
+.cycle > [data-word]::before {
+  content: attr(data-word);
+}
+
 /* Without motion, only the first item shows. */
 .cycle > *:not(:first-child) {
   opacity: 0;
@@ -629,7 +634,7 @@ body::after {
 
 .giant-mark {
   font-family: var(--font-display);
-  font-size: 13.4cqi;
+  font-size: 13cqi;
   font-weight: 500;
   line-height: 1;
   /* room for descenders so .giant's overflow never cuts the letters */

@@ -93,7 +93,7 @@ export function SiteFooter() {
         </Link>
       </div>
       <div className="giant reveal mx-auto max-w-6xl px-5 md:px-8" aria-hidden="true">
-        <p className="giant-mark">CaboGuestSolutions</p>
+        <p className="giant-mark">CaboGuest Solutions</p>
       </div>
     </footer>
   );

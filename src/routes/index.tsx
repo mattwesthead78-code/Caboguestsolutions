@@ -19,14 +19,40 @@ import { ProblemFix } from "@/components/problem-fix";
 import { LiveChip, ScreenFrame } from "@/components/screen-frame";
 import { SiteShell, Title } from "@/components/site-shell";
 import { SpeakButton } from "@/components/speak-button";
-import type { MessageKey } from "@/lib/messages";
+import { company, email, socials, whatsapp } from "@/lib/content";
+import type { Locale } from "@/lib/i18n";
+import { messages, type MessageKey } from "@/lib/messages";
 import { useCopy } from "@/lib/use-copy";
 import { cn } from "@/lib/utils";
 
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: company.name,
+  email,
+  telephone: whatsapp.phone,
+  areaServed: { "@type": "Country", name: "Bolivia" },
+  sameAs: socials.map((s) => s.href),
+  contactPoint: {
+    "@type": "ContactPoint",
+    telephone: whatsapp.phone,
+    contactType: "sales",
+    availableLanguage: ["Spanish", "English"],
+  },
+};
+
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [{ title: "CaboGuest Solutions · Software for hospitality businesses" }],
-  }),
+  // The root loader resolves the visitor's language, so the first HTML already carries the localized head.
+  head: ({ matches }) => {
+    const copy = messages[(matches[0]?.loaderData as Locale | undefined) ?? "en"];
+    return {
+      meta: [
+        { title: copy["meta.home.title"] },
+        { name: "description", content: copy["meta.home.description"] },
+      ],
+      scripts: [{ type: "application/ld+json", children: JSON.stringify(structuredData) }],
+    };
+  },
   component: Home,
 });
 
@@ -120,18 +146,14 @@ function Home() {
               style={stagger(1)}
               className="rise-in font-display text-[2.75rem] leading-[0.98] font-medium tracking-tight sm:text-6xl lg:text-7xl xl:text-[5.25rem]"
             >
-              {t("solutions.hero.lead")}
+              {t("solutions.hero.lead")}{" "}
+              {/* The rotating words are drawn by CSS from data-word, so crawlers index only the sentence below. */}
               <span className="cycle italic text-accent" aria-hidden="true">
                 {solutions.map((s, i) => (
-                  <span key={s.id} style={turn(i)}>
-                    {t(k(`solutions.hero.word.${i + 1}`))}
-                  </span>
+                  <span key={s.id} style={turn(i)} data-word={t(k(`solutions.hero.word.${i + 1}`))} />
                 ))}
               </span>
-              {" "}
-              <span className="sr-only">
-                {solutions.map((_, i) => t(k(`solutions.hero.word.${i + 1}`))).join(" ")}
-              </span>
+              <span className="sr-only">{t("solutions.hero.seo")}</span>
             </h1>
             <p
               style={stagger(2)}
@@ -213,7 +235,7 @@ function Home() {
       </HeroSection>
 
       {/* 2 · Problem → fix, one row per pain. */}
-      <ProblemFix copy="solutions.problem" />
+      <ProblemFix copy="solutions.problem" rows={5} />
 
       {/* 3 · The catalogue: one editorial row per solution. */}
       <section id="solutions" className="scroll-mt-20 border-t border-border">

@@ -3,12 +3,18 @@ import { Title } from "@/components/site-shell";
 import type { MessageKey } from "@/lib/messages";
 import { useCopy } from "@/lib/use-copy";
 
-const problems = [1, 2, 3, 4] as const;
 const k = (value: string) => value as MessageKey;
 
-/** Problem → fix, one row per pain. `copy` is the message prefix for the rows. */
-export function ProblemFix({ copy }: { copy: "home.problem" | "solutions.problem" }) {
+/** Problem → fix, one row per pain. `copy` is the message prefix for the rows; each needs `b1…bN` and `a1…aN`. */
+export function ProblemFix({
+  copy,
+  rows = 4,
+}: {
+  copy: "home.problem" | "solutions.problem";
+  rows?: number;
+}) {
   const { t } = useCopy();
+  const problems = Array.from({ length: rows }, (_, i) => i + 1);
   return (
     <section id="problem" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-20 md:px-8 md:py-28">
       <Title>{t(`${copy}.title`)}</Title>
