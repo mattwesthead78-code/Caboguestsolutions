@@ -160,7 +160,7 @@ export const en = {
   "page.app.body":
     "House rules, dining, a transfer, a spa hour, a boat day. The guest shouldn't have to hunt through WhatsApp for any of it. We build that layer to match the house — then keep it updated with the same subscription as RackFolio.",
   "page.app.android": "Android · APK",
-  "page.app.version": "Version 3",
+  "page.app.version": "Version 1.0",
   "page.app.note":
     "Install the APK on Android. This is our guest app, not the staff software. RackFolio stays on the desk, fitted to you.",
   "page.app.also": "Want this with your name, menus, and transfers?",

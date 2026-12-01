@@ -156,7 +156,7 @@ export const zh: Record<MessageKey, string> = {
   "page.app.body":
     "入住须知、餐饮、接送、水疗预约、出海一日游，客人不该为了这些去翻 WhatsApp 聊天记录。我们按您的生意打造这一层服务，并以与 RackFolio 相同的订阅方式持续更新。",
   "page.app.android": "Android · APK",
-  "page.app.version": "第 3 版",
+  "page.app.version": "1.0 版",
   "page.app.note":
     "在 Android 设备上安装 APK 即可。这是我们的客人 App，不是员工软件。RackFolio 留在前台，按您的需求配置。",
   "page.app.also": "想要一款带有您的品牌、菜单和接送服务的 App 吗？",

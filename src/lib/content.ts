@@ -6,9 +6,9 @@ export const company = {
 } as const;
 
 export const androidApk = {
-  href: "/downloads/RackFolio.apk",
-  fileName: "RackFolio.apk",
-  version: "1.5",
+  href: "/downloads/Stay.apk",
+  fileName: "Stay.apk",
+  version: "1.0",
 } as const;
 
 export const guestApk = {

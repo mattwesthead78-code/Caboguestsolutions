@@ -156,7 +156,7 @@ export const de: Record<MessageKey, string> = {
   "page.app.body":
     "Hausregeln, Essen, ein Transfer, ein Termin im Spa, ein Tag auf dem Boot. Nichts davon sollte der Gast in WhatsApp-Verläufen suchen müssen. Wir bauen diese Ebene passend zum Haus – und halten sie mit demselben Abo aktuell wie RackFolio.",
   "page.app.android": "Android · APK",
-  "page.app.version": "Version 3",
+  "page.app.version": "Version 1.0",
   "page.app.note":
     "Installieren Sie die APK auf Android. Das ist unsere Gäste-App, nicht die Software fürs Personal. RackFolio bleibt an der Rezeption, auf Sie zugeschnitten.",
   "page.app.also": "Das Ganze mit Ihrem Namen, Ihren Speisekarten und Transfers?",
