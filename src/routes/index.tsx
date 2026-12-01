@@ -70,6 +70,7 @@ const solutions = [
   {
     id: "guest",
     image: "/images/spa.webp",
+    phone: "/images/portfolio/guest-app.jpg",
     screen: false,
     link: { to: "/platform", hash: "app" },
     live: [
@@ -93,6 +94,18 @@ const heroChips = [
   "-right-1 top-[30%] justify-items-end lg:-left-10 lg:right-auto lg:top-[22%] lg:justify-items-start",
   "-bottom-4 left-3 justify-items-start lg:-bottom-5 lg:left-[18%]",
 ] as const;
+
+/* The real guest app, standing on the photo. Taller-than-wide frame crops off the Android nav bar. */
+function Phone({ src, alt }: { src: string; alt: string }) {
+  return (
+    <img
+      src={src}
+      alt={alt}
+      loading="lazy"
+      className="absolute left-1/2 top-1/2 aspect-[9/18] h-[88%] -translate-x-1/2 -translate-y-1/2 rounded-[1.25rem] border-4 border-neutral-950 object-cover object-top shadow-2xl shadow-black/50"
+    />
+  );
+}
 
 function Home() {
   const { t } = useCopy();
@@ -156,16 +169,17 @@ function Home() {
             >
               <div className="cycle">
                 {solutions.map((s, i) => (
-                  <img
-                    key={s.id}
-                    src={s.image}
-                    alt=""
-                    style={turn(i)}
-                    className={cn(
-                      "aspect-[16/10] w-full object-cover",
-                      s.screen && "object-left-top",
-                    )}
-                  />
+                  <div key={s.id} style={turn(i)} className="relative">
+                    <img
+                      src={s.image}
+                      alt=""
+                      className={cn(
+                        "aspect-[16/10] w-full object-cover",
+                        s.screen && "object-left-top",
+                      )}
+                    />
+                    {"phone" in s && <Phone src={s.phone} alt="" />}
+                  </div>
                 ))}
               </div>
             </ScreenFrame>
@@ -228,13 +242,16 @@ function Home() {
                       />
                     </ScreenFrame>
                   ) : (
-                    <div className="zoom-media overflow-hidden rounded-[1.75rem]">
+                    <div className="zoom-media relative overflow-hidden rounded-[1.75rem]">
                       <img
                         src={s.image}
-                        alt={t(k(`solutions.${s.id}.alt`))}
+                        alt={"phone" in s ? "" : t(k(`solutions.${s.id}.alt`))}
                         loading="lazy"
                         className="img-frame aspect-[16/10] w-full object-cover"
                       />
+                      {"phone" in s && (
+                        <Phone src={s.phone} alt={t(k(`solutions.${s.id}.alt`))} />
+                      )}
                     </div>
                   )}
                   {s.live.map((event, n) => (

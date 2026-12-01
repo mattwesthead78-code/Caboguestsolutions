@@ -102,7 +102,7 @@ export const en = {
   "solutions.guest.point.2": "Requests that land with the right staff",
   "solutions.guest.point.3": "Tours, extras and your house guide",
   "solutions.guest.cta": "See the guest app",
-  "solutions.guest.alt": "A quiet spa room looking out over the sea",
+  "solutions.guest.alt": "The guest app on a phone: room key, room service, housekeeping, tours and concierge",
   "solutions.custom.tag": "Built for you",
   "solutions.custom.name": "Custom software",
   "solutions.custom.body": "A workflow no off-the-shelf tool fits? Charters, tours, rentals, events. We scope it with you, build it, host it and keep improving it.",
@@ -439,7 +439,6 @@ export const en = {
   "page.demo.title": "Watch RackFolio run a stay",
   "page.demo.lede":
     "The short film is below. No narration. It follows a guest from the desk, through the clean and the linen, to the night audit. The full demonstration is on YouTube.",
-  "page.demo.short": "Short demo",
   "page.demo.full": "Full demo",
   "page.demo.fullBody":
     "The longer film walks the same system with a spoken explanation. Front desk, housekeeping, inventory, staff, and the close of day.",

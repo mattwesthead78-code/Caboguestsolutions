@@ -27,8 +27,6 @@ const apps = [
   { id: "guest", icon: Sparkles, shots: null },
 ] as const;
 
-const FILM_LENGTH = "7:14";
-
 const guestTiles = [
   { id: "checkin", icon: ClipboardCheck },
   { id: "towels", icon: Bath },
@@ -82,15 +80,20 @@ function DemoFilm() {
 
   return (
     <div className="relative aspect-video overflow-hidden rounded-[1.5rem] bg-black shadow-[0_0_0_1px_var(--color-border),0_40px_80px_-40px_rgb(0_0_0/0.8)]">
+      {/* GDPR: nothing loads from YouTube until the visitor chooses to play. */}
       {playing ? (
-        <video className="h-full w-full" controls autoPlay playsInline>
-          <source src="/videos/rackfolio-demo.mp4#t=3" type="video/mp4" />
-        </video>
+        <iframe
+          className="h-full w-full"
+          src="https://www.youtube-nocookie.com/embed/G1ReKwM7EPs?autoplay=1"
+          title={t("home.demoTitle")}
+          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+          allowFullScreen
+        />
       ) : (
         <button
           type="button"
           onClick={() => setPlaying(true)}
-          aria-label={`${t("home.film.play")} (${FILM_LENGTH})`}
+          aria-label={t("home.film.play")}
           className="group absolute inset-0"
         >
           <img
@@ -104,10 +107,6 @@ function DemoFilm() {
             <span className="grid size-20 place-items-center rounded-full bg-fg text-bg shadow-[0_20px_50px_-15px_rgb(0_0_0/0.8)] transition-[scale] duration-300 group-hover:scale-105 group-active:scale-95 md:size-24">
               <Play className="ml-1 size-8 fill-current md:size-9" />
             </span>
-          </span>
-          <span className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full bg-black/60 px-3 py-1.5 text-[13px] font-medium tabular-nums text-white backdrop-blur md:bottom-5 md:left-5">
-            <Play className="size-3 fill-current" />
-            {FILM_LENGTH}
           </span>
         </button>
       )}

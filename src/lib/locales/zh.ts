@@ -98,7 +98,7 @@ export const zh: Record<MessageKey, string> = {
   "solutions.guest.point.2": "需求直达对应的员工",
   "solutions.guest.point.3": "行程、附加服务和店内指南",
   "solutions.guest.cta": "查看宾客 App",
-  "solutions.guest.alt": "一间面朝大海的安静水疗室",
+  "solutions.guest.alt": "手机上的住客应用：房卡、客房送餐、客房清洁、行程与礼宾服务",
   "solutions.custom.tag": "为您打造",
   "solutions.custom.name": "定制软件",
   "solutions.custom.body": "现成工具都不适合您的流程？包船、旅游、租赁、活动。我们与您一起梳理需求，开发、托管并持续改进。",
@@ -435,7 +435,6 @@ export const zh: Record<MessageKey, string> = {
   "page.demo.title": "观看 RackFolio 如何管理一次入住",
   "page.demo.lede":
     "短片就在下方，没有旁白。它跟随一位客人从前台出发，经过清洁和布草，一直到夜审。完整演示请在 YouTube 上观看。",
-  "page.demo.short": "简短演示",
   "page.demo.full": "完整演示",
   "page.demo.fullBody":
     "完整版视频配有讲解，带您走一遍同一套系统：前台、客房清洁、库存、员工以及每日结账。",

@@ -98,7 +98,7 @@ export const fr: Record<MessageKey, string> = {
   "solutions.guest.point.2": "Des demandes qui arrivent à la bonne personne",
   "solutions.guest.point.3": "Excursions, extras et le guide de la maison",
   "solutions.guest.cta": "Voir l'app client",
-  "solutions.guest.alt": "Une salle de spa paisible face à la mer",
+  "solutions.guest.alt": "L’app client sur un téléphone : clé de chambre, room service, ménage, excursions et conciergerie",
   "solutions.custom.tag": "Fait pour vous",
   "solutions.custom.name": "Logiciel sur mesure",
   "solutions.custom.body": "Un fonctionnement qu'aucun outil standard ne couvre ? Charters, excursions, locations, événements. Nous le cadrons avec vous, le construisons, l'hébergeons et continuons de l'améliorer.",
@@ -435,7 +435,6 @@ export const fr: Record<MessageKey, string> = {
   "page.demo.title": "Regardez RackFolio gérer un séjour",
   "page.demo.lede":
     "Le court métrage est juste en dessous. Pas de voix off. Il suit un client de la réception au ménage et au linge, jusqu’à l’audit de nuit. La démonstration complète est sur YouTube.",
-  "page.demo.short": "Démo courte",
   "page.demo.full": "Démo complète",
   "page.demo.fullBody":
     "Le film plus long parcourt le même système, commenté à voix haute. Réception, ménage, stocks, équipe et clôture de journée.",

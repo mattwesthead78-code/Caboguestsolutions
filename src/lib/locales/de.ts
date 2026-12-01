@@ -98,7 +98,7 @@ export const de: Record<MessageKey, string> = {
   "solutions.guest.point.2": "Anfragen, die bei der richtigen Person landen",
   "solutions.guest.point.3": "Touren, Extras und Ihr Hausführer",
   "solutions.guest.cta": "Gäste-App ansehen",
-  "solutions.guest.alt": "Ein ruhiger Spa-Raum mit Blick aufs Meer",
+  "solutions.guest.alt": "Die Gäste-App auf dem Handy: Zimmerschlüssel, Zimmerservice, Housekeeping, Touren und Concierge",
   "solutions.custom.tag": "Für Sie gebaut",
   "solutions.custom.name": "Individuelle Software",
   "solutions.custom.body": "Ein Ablauf, für den es kein Standardwerkzeug gibt? Charter, Touren, Vermietung, Events. Wir planen es mit Ihnen, bauen es, hosten es und entwickeln es weiter.",
@@ -435,7 +435,6 @@ export const de: Record<MessageKey, string> = {
   "page.demo.title": "RackFolio durch einen ganzen Aufenthalt",
   "page.demo.lede":
     "Den Kurzfilm finden Sie unten. Ohne Kommentar. Er begleitet einen Gast von der Rezeption über Housekeeping und Wäsche bis zum Tagesabschluss. Die vollständige Demo gibt es auf YouTube.",
-  "page.demo.short": "Kurze Demo",
   "page.demo.full": "Vollständige Demo",
   "page.demo.fullBody":
     "Der längere Film zeigt dasselbe System mit gesprochener Erklärung. Rezeption, Housekeeping, Lager, Personal und der Tagesabschluss.",

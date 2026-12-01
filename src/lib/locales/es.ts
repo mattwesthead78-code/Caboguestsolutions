@@ -98,7 +98,7 @@ export const es: Record<MessageKey, string> = {
   "solutions.guest.point.2": "Solicitudes que llegan a la persona correcta",
   "solutions.guest.point.3": "Tours, extras y la guía de tu casa",
   "solutions.guest.cta": "Ver la app para huéspedes",
-  "solutions.guest.alt": "Una sala de spa tranquila con vista al mar",
+  "solutions.guest.alt": "La app para huéspedes en un teléfono: llave de habitación, servicio a la habitación, limpieza, tours y conserjería",
   "solutions.custom.tag": "Hecho para ti",
   "solutions.custom.name": "Software a la medida",
   "solutions.custom.body": "¿Un flujo de trabajo que ninguna herramienta estándar cubre? Charters, tours, rentas, eventos. Lo definimos contigo, lo construimos, lo alojamos y lo seguimos mejorando.",
@@ -435,7 +435,6 @@ export const es: Record<MessageKey, string> = {
   "page.demo.title": "Vean cómo RackFolio lleva una estancia",
   "page.demo.lede":
     "El video corto está aquí abajo. Sin narración. Sigue a un huésped desde recepción, pasando por la limpieza y los blancos, hasta la auditoría nocturna. La demostración completa está en YouTube.",
-  "page.demo.short": "Demo corta",
   "page.demo.full": "Demo completa",
   "page.demo.fullBody":
     "El video largo recorre el mismo sistema con explicación en voz. Recepción, limpieza, inventario, personal y el cierre del día.",

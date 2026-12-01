@@ -123,7 +123,6 @@ function ProductPanel({
   );
 }
 
-const shortFilm = "/videos/rackfolio-demo.mp4#t=3"; // media fragment: playback starts 3s in
 const poster = "/videos/rackfolio-demo.jpg";
 const youtube = "https://www.youtube.com/watch?v=G1ReKwM7EPs";
 const youtubeEmbed = "https://www.youtube-nocookie.com/embed/G1ReKwM7EPs?autoplay=1";
@@ -175,20 +174,6 @@ function Platform() {
                 {t("page.demo.lede")}
               </p>
               <h3 className="reveal mt-10 font-display text-2xl font-medium tracking-tight md:text-3xl">
-                {t("page.demo.short")}
-              </h3>
-              <div className="reveal mt-4 overflow-hidden rounded-[1.5rem] bg-black shadow-[0_0_0_1px_var(--color-border)]">
-                <video
-                  className="aspect-video w-full"
-                  controls
-                  playsInline
-                  preload="metadata"
-                  poster={poster}
-                >
-                  <source src={shortFilm} type="video/mp4" />
-                </video>
-              </div>
-              <h3 className="reveal mt-12 font-display text-2xl font-medium tracking-tight md:text-3xl">
                 {t("page.demo.full")}
               </h3>
               <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted">
