@@ -140,7 +140,7 @@ function Home() {
     <SiteShell>
       {/* 1 · Hero: headline, product screen and live events take turns together, one business at a time. */}
       <HeroSection image="/images/dining.webp" alt="">
-        <div className="relative z-10 mx-auto grid min-h-[100svh] max-w-6xl items-center gap-14 px-5 pb-20 pt-28 md:px-8 sm:landscape:grid-cols-12 sm:landscape:gap-8 max-lg:landscape:pb-12 max-lg:landscape:pt-24 [@media(orientation:landscape)_and_(max-height:30rem)]:pb-6! lg:landscape:gap-10 lg:pb-24">
+        <div className="relative z-10 mx-auto grid min-h-[100svh] max-w-6xl items-center gap-14 px-5 pb-20 pt-28 md:px-8 sm:landscape:grid-cols-12 sm:landscape:gap-8 max-lg:landscape:pb-12 max-lg:landscape:pt-24 [@media(orientation:landscape)_and_(max-height:30rem)]:pb-6! [@media(orientation:landscape)_and_(min-height:30.01rem)_and_(max-height:40rem)]:pb-12! lg:landscape:gap-10 lg:pb-24">
           <div className="sm:landscape:col-span-6">
             <h1
               style={stagger(1)}
@@ -229,7 +229,7 @@ function Home() {
 
         <a
           href="#problem"
-          className="scroll-cue absolute inset-x-0 bottom-5 z-10 mx-auto hidden w-fit flex-col items-center gap-3 text-[11px] font-medium uppercase tracking-[0.2em] text-fg/70 hover:text-fg lg:flex"
+          className="scroll-cue absolute inset-x-0 bottom-5 z-10 mx-auto hidden w-fit flex-col items-center gap-3 text-[11px] font-medium uppercase tracking-[0.2em] text-fg/70 hover:text-fg lg:flex [@media(max-height:40rem)]:hidden!"
         >
           {t("home.hero.cue")}
           <span className="scroll-line !h-8" aria-hidden="true" />

@@ -64,9 +64,9 @@ const losses = [1, 2, 3, 4] as const;
 const faq = [1, 2, 3, 4, 5, 6] as const;
 
 const liveEvents = [
-  { n: 1, icon: Sparkles, position: "-right-1 top-[32%] lg:-left-10 lg:right-auto lg:top-[22%]" },
-  { n: 2, icon: QrCode, position: "-bottom-4 left-3 lg:-bottom-5 lg:left-[18%]" },
-  { n: 3, icon: Clock, position: "hidden lg:block lg:-left-4 lg:top-[62%]" },
+  { n: 1, icon: Sparkles, position: "-right-1 top-[32%] sm:landscape:-left-10 sm:landscape:right-auto sm:landscape:top-[22%]" },
+  { n: 2, icon: QrCode, position: "-bottom-4 left-3 sm:landscape:-bottom-5 sm:landscape:left-[18%]" },
+  { n: 3, icon: Clock, position: "hidden lg:landscape:block lg:-left-4 lg:top-[62%]" },
 ] as const;
 
 function RackFolio() {
@@ -76,9 +76,9 @@ function RackFolio() {
     <SiteShell>
       {/* 1 · Hero: what it is and who it's for, on the house photo. */}
       <HeroSection image="/images/hero.webp" alt={t("alt.hero")}>
-        <div className="relative z-10 mx-auto grid min-h-[100svh] max-w-6xl items-center gap-14 px-5 pb-20 pt-28 md:px-8 lg:grid-cols-12 lg:gap-10 lg:pb-24">
-          <div className="lg:col-span-7">
-            <p className="rise-in flex flex-wrap items-baseline gap-x-2.5">
+        <div className="relative z-10 mx-auto grid min-h-[100svh] max-w-6xl items-center gap-14 px-5 pb-20 pt-28 md:px-8 sm:landscape:grid-cols-12 sm:landscape:gap-8 max-lg:landscape:pb-12 max-lg:landscape:pt-24 [@media(orientation:landscape)_and_(max-height:30rem)]:pb-6! [@media(orientation:landscape)_and_(min-height:30.01rem)_and_(max-height:40rem)]:pb-12! lg:landscape:gap-10 lg:pb-24">
+          <div className="sm:landscape:col-span-6">
+            <p className="rise-in flex flex-wrap items-baseline gap-x-2.5 [@media(orientation:landscape)_and_(max-height:30rem)]:hidden">
               <span className="font-display text-2xl font-semibold tracking-tight text-fg">
                 RackFolio
               </span>
@@ -86,7 +86,7 @@ function RackFolio() {
             </p>
             <h1
               style={stagger(1)}
-              className="rise-in mt-5 font-display text-[2.75rem] leading-[0.98] font-medium tracking-tight sm:text-6xl lg:text-7xl xl:text-[5.25rem]"
+              className="rise-in mt-5 [@media(orientation:landscape)_and_(max-height:30rem)]:mt-0 font-display text-[clamp(2.5rem,9vw,4.5rem)] leading-[0.98] font-medium tracking-tight sm:landscape:text-[clamp(2rem,min(5.8vw,10svh),5.25rem)] max-lg:landscape:mt-3"
             >
               {t("home.hero.lead")}
               <span className="word-rotator text-accent" aria-hidden="true">
@@ -103,17 +103,17 @@ function RackFolio() {
             </h1>
             <p
               style={stagger(2)}
-              className="rise-in mt-6 text-balance font-display text-[1.75rem] leading-[1.1] font-semibold tracking-tight text-fg md:text-[2.5rem]"
+              className="rise-in mt-6 text-balance font-display text-[1.75rem] leading-[1.1] font-semibold tracking-tight text-fg md:text-[2.5rem] sm:landscape:text-[clamp(1.125rem,min(2.8vw,5svh),2.5rem)] max-lg:landscape:mt-3"
             >
               {t("home.hero.sub")}
             </p>
             <p
               style={stagger(2)}
-              className="rise-in mt-5 max-w-xl text-base leading-relaxed text-fg/80 md:text-lg"
+              className="rise-in mt-5 max-w-xl text-base leading-relaxed text-fg/80 md:text-lg max-lg:landscape:mt-3 max-lg:landscape:text-sm [@media(orientation:landscape)_and_(max-height:30rem)]:hidden"
             >
               {company.lede}
             </p>
-            <div style={stagger(3)} className="rise-in mt-8 flex flex-wrap gap-3">
+            <div style={stagger(3)} className="rise-in mt-8 flex flex-wrap gap-3 max-lg:landscape:mt-5">
               <SpeakButton />
               <a href="#demo" data-magnetic className="btn-ghost btn-motion h-12">
                 <Play className="size-4" />
@@ -122,12 +122,12 @@ function RackFolio() {
             </div>
           </div>
 
-          {/* The real overview screen, bleeding off the right edge on desktop, with live events over it. */}
-          <div style={stagger(4)} className="rise-in relative lg:col-span-5">
+          {/* The real overview screen, with live events over it. */}
+          <div style={stagger(4)} className="rise-in relative min-w-0 sm:landscape:col-span-6">
             <ScreenFrame
               title={<>RackFolio · {t("portfolio.overview.title")}</>}
-              className="lg:w-[165%]"
-              liveClassName="lg:mr-[40%]"
+              /* Side by side, grow past the 6xl container into the side margin; never taller than the screen leaves room for. */
+              className="sm:landscape:w-[calc(100%_+_max(0px,(100vw_-_72rem)/2))] landscape:max-w-[calc((100svh_-_10rem)*1.6)]"
             >
               <img
                 src="/images/portfolio/overview.webp"
@@ -147,7 +147,7 @@ function RackFolio() {
 
         <a
           href="#problem"
-          className="scroll-cue absolute inset-x-0 bottom-5 z-10 mx-auto hidden w-fit flex-col items-center gap-3 text-[11px] font-medium uppercase tracking-[0.2em] text-fg/70 hover:text-fg lg:flex"
+          className="scroll-cue absolute inset-x-0 bottom-5 z-10 mx-auto hidden w-fit flex-col items-center gap-3 text-[11px] font-medium uppercase tracking-[0.2em] text-fg/70 hover:text-fg lg:flex [@media(max-height:40rem)]:hidden!"
         >
           {t("home.hero.cue")}
           <span className="scroll-line !h-8" aria-hidden="true" />

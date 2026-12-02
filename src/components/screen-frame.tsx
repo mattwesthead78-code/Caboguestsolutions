@@ -8,12 +8,10 @@ export function ScreenFrame({
   title,
   children,
   className,
-  liveClassName,
 }: {
   title: ReactNode;
   children: ReactNode;
   className?: string;
-  liveClassName?: string;
 }) {
   const { t } = useCopy();
   return (
@@ -25,7 +23,7 @@ export function ScreenFrame({
           <i className="size-2 rounded-full bg-fg/25" />
         </span>
         <span className="ml-2">{title}</span>
-        <span className={cn("ml-auto inline-flex items-center gap-2 text-accent", liveClassName)}>
+        <span className="ml-auto inline-flex items-center gap-2 text-accent">
           <span className="pulse-dot" aria-hidden="true" />
           {t("sim.guest")}
         </span>
