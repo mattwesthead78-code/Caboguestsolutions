@@ -6,7 +6,7 @@ import { ModuleScreens } from "@/components/module-screens";
 import { PageIntro, SiteShell } from "@/components/site-shell";
 import { androidApk, customizations, whatsapp } from "@/lib/content";
 import { useCopy } from "@/lib/use-copy";
-import type { MessageKey } from "@/lib/messages";
+import { localizedTitle, type MessageKey } from "@/lib/messages";
 import { cn } from "@/lib/utils";
 
 // Each product's copy lives under `solutions.<id>.*`; RackFolio keeps the full page below.
@@ -24,6 +24,7 @@ const isProductId = (v: unknown): v is ProductId =>
   products.some((p) => p.id === v);
 
 export const Route = createFileRoute("/platform")({
+  head: localizedTitle("meta.platform.title"),
   validateSearch: (search: Record<string, unknown>): { product?: ProductId } =>
     isProductId(search.product) && search.product !== "rackfolio"
       ? { product: search.product }

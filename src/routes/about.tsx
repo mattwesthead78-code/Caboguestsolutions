@@ -1,9 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageIntro, SiteShell } from "@/components/site-shell";
 import { whatsapp } from "@/lib/content";
+import { localizedTitle } from "@/lib/messages";
 import { useCopy } from "@/lib/use-copy";
 
-export const Route = createFileRoute("/about")({ component: About });
+export const Route = createFileRoute("/about")({
+  head: localizedTitle("meta.about.title"),
+  component: About,
+});
 
 function About() {
   const { t, company, process } = useCopy();

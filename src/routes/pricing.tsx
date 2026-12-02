@@ -4,9 +4,12 @@ import { ArrowDown } from "lucide-react";
 import { SpeakButton } from "@/components/speak-button";
 import { PageIntro, SiteShell } from "@/components/site-shell";
 import { useCopy } from "@/lib/use-copy";
-import type { MessageKey } from "@/lib/messages";
+import { localizedTitle, type MessageKey } from "@/lib/messages";
 
-export const Route = createFileRoute("/pricing")({ component: Pricing });
+export const Route = createFileRoute("/pricing")({
+  head: localizedTitle("meta.pricing.title"),
+  component: Pricing,
+});
 
 // One price table per product. Ids are message-key stems: `price.<plan>.*`, `addon.<addon>.*`.
 const products = [

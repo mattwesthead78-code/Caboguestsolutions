@@ -43,6 +43,10 @@ export const en = {
   "solutions.problem.a5": "Tax invoices with NIT through SIAT, and cash and QR payments in the same close of day.",
   "meta.home.title": "Hotel, Restaurant & Bar Software · CaboGuest Solutions",
   "meta.home.description": "Front desk, register, kitchen and bar in one live system. SIAT invoicing, QR payments and a guest app. For businesses in Bolivia.",
+  "meta.platform.title": "RackFolio, Gastroly & Barfect Software · CaboGuest Solutions",
+  "meta.pricing.title": "Prices for Hotel & Restaurant Software · CaboGuest Solutions",
+  "meta.about.title": "About Us · CaboGuest Solutions",
+  "meta.contact.title": "Contact Our Team · CaboGuest Solutions",
   "solutions.hero.lede": "No more paper tickets, group chats and things only one person remembers. We build one live system around how your team already works, then host it and keep improving it. For Hotels, Restaurants, Villas, Bars and Tour Operators.",
   "solutions.hero.browse": "Browse solutions",
   "solutions.list.kicker": "Solutions",
@@ -609,3 +613,10 @@ export const messages: Record<
   de,
   zh,
 };
+
+// Route `head` for a localized tab title; the root loader's data is the visitor's language.
+export const localizedTitle =
+  (key: MessageKey) =>
+  ({ matches }: { matches: { loaderData?: unknown }[] }) => ({
+    meta: [{ title: messages[(matches[0]?.loaderData as keyof typeof messages | undefined) ?? "en"][key] }],
+  });
