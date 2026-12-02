@@ -63,7 +63,7 @@ export function BrandLogo({
       {compact ? (
         <span className="sr-only">CaboGuest Solutions</span>
       ) : (
-        <span className="flex flex-col leading-none">
+        <span className="flex flex-col leading-none max-[359px]:sr-only">
           <span className="font-display text-[1.25rem] font-medium">CaboGuest</span>
           <span className="mt-1 hidden text-[11px] font-medium uppercase tracking-[0.14em] text-fg/80 sm:inline">
             Solutions
