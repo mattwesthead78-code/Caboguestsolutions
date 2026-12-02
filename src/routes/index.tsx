@@ -117,8 +117,8 @@ const solutions = [
 ] as const;
 
 const heroChips = [
-  "-right-1 top-[30%] justify-items-end lg:-left-10 lg:right-auto lg:top-[22%] lg:justify-items-start",
-  "-bottom-4 left-3 justify-items-start lg:-bottom-5 lg:left-[18%]",
+  "-right-1 top-[30%] justify-items-end sm:landscape:-left-10 sm:landscape:right-auto sm:landscape:top-[22%] sm:landscape:justify-items-start",
+  "-bottom-4 left-3 justify-items-start sm:landscape:-bottom-5 sm:landscape:left-[18%]",
 ] as const;
 
 /* The real guest app, standing on the photo. Taller-than-wide frame crops off the Android nav bar. */
@@ -140,11 +140,11 @@ function Home() {
     <SiteShell>
       {/* 1 · Hero: headline, product screen and live events take turns together, one business at a time. */}
       <HeroSection image="/images/dining.webp" alt="">
-        <div className="relative z-10 mx-auto grid min-h-[100svh] max-w-6xl items-center gap-14 px-5 pb-20 pt-28 md:px-8 lg:grid-cols-12 lg:gap-10 lg:pb-24">
-          <div className="lg:col-span-7">
+        <div className="relative z-10 mx-auto grid min-h-[100svh] max-w-6xl items-center gap-14 px-5 pb-20 pt-28 md:px-8 sm:landscape:grid-cols-12 sm:landscape:gap-8 max-lg:landscape:pb-12 max-lg:landscape:pt-24 [@media(orientation:landscape)_and_(max-height:30rem)]:pb-6! lg:landscape:gap-10 lg:pb-24">
+          <div className="sm:landscape:col-span-6">
             <h1
               style={stagger(1)}
-              className="rise-in font-display text-[2.75rem] leading-[0.98] font-medium tracking-tight sm:text-6xl lg:text-7xl xl:text-[5.25rem]"
+              className="rise-in font-display text-[clamp(2.5rem,9vw,4.5rem)] leading-[0.98] font-medium tracking-tight sm:landscape:text-[clamp(2rem,min(5.8vw,10svh),5.25rem)]"
             >
               {t("solutions.hero.lead")}{" "}
               {/* The rotating words are drawn by CSS from data-word, so crawlers index only the sentence below. */}
@@ -157,11 +157,11 @@ function Home() {
             </h1>
             <p
               style={stagger(2)}
-              className="rise-in mt-6 max-w-xl text-base leading-relaxed text-fg/80 md:text-lg"
+              className="rise-in mt-6 max-w-xl text-base leading-relaxed text-fg/80 md:text-lg max-lg:landscape:mt-4 max-lg:landscape:text-sm [@media(orientation:landscape)_and_(max-height:30rem)]:hidden"
             >
               {t("solutions.hero.lede")}
             </p>
-            <div style={stagger(3)} className="rise-in mt-8 flex flex-wrap gap-3">
+            <div style={stagger(3)} className="rise-in mt-8 flex flex-wrap gap-3 max-lg:landscape:mt-5">
               <SpeakButton />
               <a href="#solutions" data-magnetic className="btn-ghost btn-motion h-12">
                 <ArrowDown className="size-4" />
@@ -173,55 +173,57 @@ function Home() {
           {/* Decorative: the catalogue below describes every product. */}
           <div
             style={stagger(4)}
-            className="rise-in relative min-w-0 lg:col-span-5"
+            className="rise-in relative min-w-0 sm:landscape:col-span-6"
             aria-hidden="true"
           >
-            <ScreenFrame
-              title={
-                <span className="cycle">
-                  {solutions.map((s, i) => (
-                    <span key={s.id} style={turn(i)}>
-                      {t(k(`solutions.${s.id}.name`))}
-                    </span>
-                  ))}
-                </span>
-              }
-              className="lg:w-[165%]"
-              liveClassName="lg:mr-[40%]"
-            >
-              <div className="cycle">
-                {solutions.map((s, i) => (
-                  <div key={s.id} style={turn(i)} className="relative">
-                    <img
-                      src={s.image}
-                      alt=""
-                      className={cn(
-                        "aspect-[16/10] w-full object-cover",
-                        s.screen && "object-left-top",
-                      )}
-                    />
-                    {"phone" in s && <Phone src={s.phone} alt="" />}
-                  </div>
-                ))}
-              </div>
-            </ScreenFrame>
-            {heroChips.map((position, n) => (
-              <div
-                key={position}
-                style={stagger(n + 7)}
-                className={cn("rise-in absolute", position)}
+            <div className="hero-depth relative">
+              <ScreenFrame
+                title={
+                  <span className="cycle">
+                    {solutions.map((s, i) => (
+                      <span key={s.id} style={turn(i)}>
+                        {t(k(`solutions.${s.id}.name`))}
+                      </span>
+                    ))}
+                  </span>
+                }
+                /* Side by side, grow past the 6xl container into the side margin; never taller than the screen leaves room for. */
+                className="sm:landscape:w-[calc(100%_+_max(0px,(100vw_-_72rem)/2))] landscape:max-w-[calc((100svh_-_10rem)*1.6)]"
               >
-                <div className="cycle [justify-items:inherit]">
+                <div className="cycle">
                   {solutions.map((s, i) => (
-                    <div key={s.id} style={turn(i)}>
-                      <LiveChip icon={s.live[n].icon} i={n}>
-                        {t(s.live[n].copy)}
-                      </LiveChip>
+                    <div key={s.id} style={turn(i)} className="relative">
+                      <img
+                        src={s.image}
+                        alt=""
+                        className={cn(
+                          "aspect-[16/10] w-full object-cover",
+                          s.screen && "object-left-top",
+                        )}
+                      />
+                      {"phone" in s && <Phone src={s.phone} alt="" />}
                     </div>
                   ))}
                 </div>
-              </div>
-            ))}
+              </ScreenFrame>
+              {heroChips.map((position, n) => (
+                <div
+                  key={position}
+                  style={stagger(n + 7)}
+                  className={cn("rise-in absolute", position)}
+                >
+                  <div className="cycle [justify-items:inherit]">
+                    {solutions.map((s, i) => (
+                      <div key={s.id} style={turn(i)}>
+                        <LiveChip icon={s.live[n].icon} i={n}>
+                          {t(s.live[n].copy)}
+                        </LiveChip>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
 

@@ -123,6 +123,8 @@
     scrollbar-gutter: stable;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    /* Past 1920px the whole rem-based layout scales up with the screen, so nothing sits small in the middle. */
+    font-size: max(100%, 100vw / 120);
     background: var(--color-bg);
     color: var(--color-fg);
   }

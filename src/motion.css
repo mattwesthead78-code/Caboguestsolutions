@@ -150,6 +150,86 @@ body::after {
   }
 }
 
+/* The hero's product screen rises faster than the headline as the page scrolls, so it reads as nearer. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .hero-depth {
+      animation: hero-depth linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100vh;
+    }
+  }
+}
+
+@keyframes hero-depth {
+  to {
+    translate: 0 -7svh;
+  }
+}
+
+/* ─── Problem → fix: each row strikes out the old way, then the fix arrives, as the row scrolls up ─── */
+
+/* The struck line is the resting state, so it shows without motion or scroll timelines too. */
+.pf-strike {
+  background: linear-gradient(
+      color-mix(in oklab, var(--color-danger) 75%, transparent),
+      color-mix(in oklab, var(--color-danger) 75%, transparent)
+    )
+    no-repeat 0 60% / 100% 1.5px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .pf-row {
+      view-timeline: --pf-row block;
+    }
+
+    .pf-strike,
+    .pf-arrow,
+    .pf-fix {
+      animation: linear both;
+      animation-timeline: --pf-row;
+    }
+
+    .pf-strike {
+      animation-name: pf-strike;
+      animation-range: contain 0% contain 18%;
+    }
+
+    .pf-arrow {
+      animation-name: pf-arrow;
+      animation-range: contain 14% contain 24%;
+    }
+
+    .pf-fix {
+      animation-name: pf-fix;
+      animation-range: contain 18% contain 32%;
+    }
+  }
+}
+
+/* Background size sweeps the line across every wrapped line of the sentence in reading order. */
+@keyframes pf-strike {
+  from {
+    background-size: 0% 1.5px;
+  }
+}
+
+@keyframes pf-arrow {
+  from {
+    opacity: 0;
+    scale: 0.5;
+  }
+}
+
+@keyframes pf-fix {
+  from {
+    opacity: 0;
+    translate: -1rem 0;
+    filter: blur(4px);
+  }
+}
+
 /* ─── Hero headline: one word swaps for the next, in place. CSS only, so it renders the same on the server. ─── */
 
 .word-rotator {
