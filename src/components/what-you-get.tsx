@@ -1,4 +1,5 @@
 import { useState, type CSSProperties, type KeyboardEvent } from "react";
+import { Link } from "@tanstack/react-router";
 import {
   ArrowRight,
   Bath,
@@ -79,6 +80,7 @@ function DemoFilm() {
   const [playing, setPlaying] = useState(false);
 
   return (
+    <>
     <div className="relative aspect-video overflow-hidden rounded-[1.5rem] bg-black shadow-[0_0_0_1px_var(--color-border),0_40px_80px_-40px_rgb(0_0_0/0.8)]">
       {/* GDPR: nothing loads from YouTube until the visitor chooses to play. */}
       {playing ? (
@@ -111,6 +113,15 @@ function DemoFilm() {
         </button>
       )}
     </div>
+    {!playing && (
+      <p className="mt-3 text-xs leading-relaxed text-muted">
+        {t("page.demo.consent")}{" "}
+        <Link to="/privacy" className="text-fg underline decoration-border underline-offset-4">
+          {t("chrome.privacy")}
+        </Link>
+      </p>
+    )}
+    </>
   );
 }
 

@@ -73,7 +73,7 @@ function Privacy() {
 
         <Section title="5. YouTube video">
           <p>
-            The full demo on the Software page is a YouTube video by Google Ireland Limited,
+            The demo video on the RackFolio and Software pages is a YouTube video by Google Ireland Limited,
             Gordon House, Barrow Street, Dublin 4, Ireland. It loads only after you click play.
             Until then, no connection is made to YouTube. Once you click, the video loads from
             youtube-nocookie.com, and Google receives your IP address and can set cookies. Google
@@ -101,11 +101,20 @@ function Privacy() {
           <p>
             Each page loads a small script from grok.com (xAI) that shows the "Created with
             Grok" badge of the site builder. Your browser therefore sends its IP address and
-            user agent to xAI.
+            user agent to X.AI LLC, USA. The legal basis is our legitimate interest in running
+            the site on this platform (Art. 6(1)(f) GDPR). Data may be processed in the USA.
           </p>
         </Section>
 
-        <Section title="8. Your rights">
+        <Section title="8. No obligation, no profiling">
+          <p>
+            You are not required to give us any personal data. Without contact details we simply
+            cannot reply to you. We do not use automated decision-making or profiling (Art. 22
+            GDPR).
+          </p>
+        </Section>
+
+        <Section title="9. Your rights">
           <p>Under the GDPR you have the right to:</p>
           <ul>
             <li>access your data (Art. 15)</li>
@@ -123,7 +132,7 @@ function Privacy() {
           </p>
         </Section>
 
-        <p className="text-xs text-subtle">Last updated: 16 November 2026</p>
+        <p className="text-xs text-subtle">Last updated: 2 December 2026</p>
       </article>
     </SiteShell>
   );
