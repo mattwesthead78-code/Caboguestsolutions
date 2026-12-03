@@ -311,12 +311,6 @@ function Platform() {
           </ol>
           <div className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-5">
             <SpeakButton href={whatsapp.href} />
-            <Link
-              to="/pricing"
-              className="text-sm text-fg underline decoration-accent underline-offset-4 hover:text-accent"
-            >
-              {t("cta.prices")}
-            </Link>
           </div>
         </div>
       </section>

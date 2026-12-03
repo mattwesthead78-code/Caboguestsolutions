@@ -15,7 +15,6 @@ import { Route as AppRouteImport } from './routes/app'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DemoRouteImport } from './routes/demo'
 import { Route as PlatformRouteImport } from './routes/platform'
-import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as RackfolioRouteImport } from './routes/rackfolio'
 import { Route as WorkRouteImport } from './routes/work'
@@ -50,11 +49,6 @@ const PlatformRoute = PlatformRouteImport.update({
   path: '/platform',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PricingRoute = PricingRouteImport.update({
-  id: '/pricing',
-  path: '/pricing',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
@@ -78,7 +72,6 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/demo': typeof DemoRoute
   '/platform': typeof PlatformRoute
-  '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/rackfolio': typeof RackfolioRoute
   '/work': typeof WorkRoute
@@ -90,7 +83,6 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/demo': typeof DemoRoute
   '/platform': typeof PlatformRoute
-  '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/rackfolio': typeof RackfolioRoute
   '/work': typeof WorkRoute
@@ -103,7 +95,6 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/demo': typeof DemoRoute
   '/platform': typeof PlatformRoute
-  '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/rackfolio': typeof RackfolioRoute
   '/work': typeof WorkRoute
@@ -117,7 +108,6 @@ export interface FileRouteTypes {
     | '/contact'
     | '/demo'
     | '/platform'
-    | '/pricing'
     | '/privacy'
     | '/rackfolio'
     | '/work'
@@ -129,7 +119,6 @@ export interface FileRouteTypes {
     | '/contact'
     | '/demo'
     | '/platform'
-    | '/pricing'
     | '/privacy'
     | '/rackfolio'
     | '/work'
@@ -141,7 +130,6 @@ export interface FileRouteTypes {
     | '/contact'
     | '/demo'
     | '/platform'
-    | '/pricing'
     | '/privacy'
     | '/rackfolio'
     | '/work'
@@ -154,7 +142,6 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   DemoRoute: typeof DemoRoute
   PlatformRoute: typeof PlatformRoute
-  PricingRoute: typeof PricingRoute
   PrivacyRoute: typeof PrivacyRoute
   RackfolioRoute: typeof RackfolioRoute
   WorkRoute: typeof WorkRoute
@@ -204,13 +191,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PlatformRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/pricing': {
-      id: '/pricing'
-      path: '/pricing'
-      fullPath: '/pricing'
-      preLoaderRoute: typeof PricingRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/privacy': {
       id: '/privacy'
       path: '/privacy'
@@ -242,7 +222,6 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   DemoRoute: DemoRoute,
   PlatformRoute: PlatformRoute,
-  PricingRoute: PricingRoute,
   PrivacyRoute: PrivacyRoute,
   RackfolioRoute: RackfolioRoute,
   WorkRoute: WorkRoute,

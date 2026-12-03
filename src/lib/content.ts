@@ -311,7 +311,6 @@ export const nav = [
   { to: "/", label: "Home" },
   { to: "/rackfolio", label: "RackFolio" },
   { to: "/platform", label: "Software" },
-  { to: "/pricing", label: "Prices" },
   { to: "/about", label: "About" },
   { to: "/contact", label: "Contact" },
 ] as const;

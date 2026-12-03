@@ -101,12 +101,6 @@ function Contact() {
             <div className="flex flex-wrap items-center gap-x-5 px-2 text-sm">
               <span className="text-muted">{t("contact.look")}</span>
               <Link
-                to="/pricing"
-                className="link-arrow inline-flex min-h-11 items-center gap-2 font-medium text-accent"
-              >
-                {t("cta.prices")} <ArrowRight className="size-4" />
-              </Link>
-              <Link
                 to="/demo"
                 className="link-arrow inline-flex min-h-11 items-center gap-2 font-medium text-accent"
               >
