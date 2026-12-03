@@ -77,7 +77,7 @@ const solutions = [
     id: "gastroly",
     image: "/images/portfolio/gastroly-register.webp",
     screen: true,
-    link: { to: "/platform", search: { product: "gastroly" } },
+    link: { to: "/gastroly" },
     live: [
       { icon: ChefHat, copy: "solutions.gastroly.live.1" },
       { icon: PackageMinus, copy: "solutions.gastroly.live.2" },
@@ -87,7 +87,7 @@ const solutions = [
     id: "bar",
     image: "/images/portfolio/bar-tickets.webp",
     screen: true,
-    link: { to: "/platform", search: { product: "bar" } },
+    link: { to: "/barfect" },
     live: [
       { icon: Martini, copy: "solutions.bar.live.1" },
       { icon: BellRing, copy: "solutions.bar.live.2" },
@@ -98,7 +98,7 @@ const solutions = [
     image: "/images/spa.webp",
     phone: "/images/portfolio/guest-app.jpg",
     screen: false,
-    link: { to: "/platform", hash: "app" },
+    link: { to: "/gastroly", hash: "app" },
     live: [
       { icon: UserCheck, copy: "solutions.guest.live.1" },
       { icon: Car, copy: "solutions.guest.live.2" },

@@ -2,7 +2,8 @@ import type { MessageKey } from "@/lib/messages";
 
 export const de: Record<MessageKey, string> = {
   "nav.home": "Start",
-  "nav.platform": "Software",
+  "nav.gastroly": "Gastroly",
+  "nav.barfect": "Barfect",
   "nav.demo": "Demo",
   "nav.app": "App",
   "nav.work": "Rundgang",
@@ -38,7 +39,8 @@ export const de: Record<MessageKey, string> = {
   "solutions.problem.a5": "Steuerrechnungen mit NIT über SIAT, Bargeld und QR-Zahlungen im selben Tagesabschluss.",
   "meta.home.title": "Software für Hotels und Restaurants · CaboGuest Solutions",
   "meta.home.description": "Rezeption, Kasse, Küche und Bar in einem Live-System. SIAT-Rechnungen, QR-Zahlungen und Gäste-App. Für Betriebe in Bolivien.",
-  "meta.platform.title": "Software RackFolio, Gastroly und Barfect · CaboGuest Solutions",
+  "meta.gastroly.title": "Gastroly · Software für Restaurants und Küchen · CaboGuest Solutions",
+  "meta.barfect.title": "Barfect · Software für Bars und Cafés · CaboGuest Solutions",
   "meta.about.title": "Über uns · CaboGuest Solutions",
   "meta.contact.title": "Kontakt · CaboGuest Solutions",
   "solutions.hero.lede": "Schluss mit Papierzetteln, Gruppenchats und Dingen, die nur eine Person im Kopf hat. Wir bauen ein einziges Live-System rund um die Arbeitsweise Ihres Teams, hosten es und entwickeln es laufend weiter. Für Hotels, Restaurants, Villen, Bars und Touranbieter.",

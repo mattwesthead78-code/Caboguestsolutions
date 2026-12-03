@@ -6,7 +6,8 @@ import { zh } from "@/lib/locales/zh";
 
 export const en = {
   "nav.home": "Home",
-  "nav.platform": "Software",
+  "nav.gastroly": "Gastroly",
+  "nav.barfect": "Barfect",
   "nav.demo": "Demo",
   "nav.app": "App",
   "nav.work": "Walkthrough",
@@ -42,7 +43,8 @@ export const en = {
   "solutions.problem.a5": "Tax invoices with NIT through SIAT, and cash and QR payments in the same close of day.",
   "meta.home.title": "Hotel, Restaurant & Bar Software · CaboGuest Solutions",
   "meta.home.description": "Front desk, register, kitchen and bar in one live system. SIAT invoicing, QR payments and a guest app. For businesses in Bolivia.",
-  "meta.platform.title": "RackFolio, Gastroly & Barfect Software · CaboGuest Solutions",
+  "meta.gastroly.title": "Gastroly · Restaurant and Kitchen Software · CaboGuest Solutions",
+  "meta.barfect.title": "Barfect · Bar and Café Software · CaboGuest Solutions",
   "meta.about.title": "About Us · CaboGuest Solutions",
   "meta.contact.title": "Contact Our Team · CaboGuest Solutions",
   "solutions.hero.lede": "No more paper tickets, group chats and things only one person remembers. We build one live system around how your team already works, then host it and keep improving it. For Hotels, Restaurants, Villas, Bars and Tour Operators.",

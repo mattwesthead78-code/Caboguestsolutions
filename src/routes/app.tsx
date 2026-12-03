@@ -1,8 +1,8 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
 
-// Old URL; the page now lives inside the Software section.
+// Old URL; the guest app band sits at the foot of the Gastroly page.
 export const Route = createFileRoute("/app")({
   beforeLoad: () => {
-    throw redirect({ to: "/platform", hash: "app", replace: true });
+    throw redirect({ to: "/gastroly", hash: "app", replace: true });
   },
 });

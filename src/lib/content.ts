@@ -297,20 +297,11 @@ export const process = [
   },
 ] as const;
 
-export const customizations = [
-  "brand",
-  "language",
-  "roles",
-  "payments",
-  "channels",
-  "layout",
-  "hosting",
-] as const;
-
 export const nav = [
   { to: "/", label: "Home" },
   { to: "/rackfolio", label: "RackFolio" },
-  { to: "/platform", label: "Software" },
+  { to: "/gastroly", label: "Gastroly" },
+  { to: "/barfect", label: "Barfect" },
   { to: "/about", label: "About" },
   { to: "/contact", label: "Contact" },
 ] as const;

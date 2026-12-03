@@ -73,7 +73,7 @@ function Privacy() {
 
         <Section title="5. YouTube video">
           <p>
-            The demo video on the RackFolio and Software pages is a YouTube video by Google Ireland Limited,
+            The demo video on the RackFolio page is a YouTube video by Google Ireland Limited,
             Gordon House, Barrow Street, Dublin 4, Ireland. It loads only after you click play.
             Until then, no connection is made to YouTube. Once you click, the video loads from
             youtube-nocookie.com, and Google receives your IP address and can set cookies. Google

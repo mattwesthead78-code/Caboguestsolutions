@@ -1,8 +1,8 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
 
-// Old URL; the page now lives inside the Software section.
+// Old URL; the demo film now lives on the RackFolio page.
 export const Route = createFileRoute("/demo")({
   beforeLoad: () => {
-    throw redirect({ to: "/platform", hash: "demo", replace: true });
+    throw redirect({ to: "/rackfolio", hash: "demo", replace: true });
   },
 });

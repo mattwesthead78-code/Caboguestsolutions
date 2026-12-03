@@ -12,8 +12,10 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AppRouteImport } from './routes/app'
+import { Route as BarfectRouteImport } from './routes/barfect'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DemoRouteImport } from './routes/demo'
+import { Route as GastrolyRouteImport } from './routes/gastroly'
 import { Route as PlatformRouteImport } from './routes/platform'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as RackfolioRouteImport } from './routes/rackfolio'
@@ -34,6 +36,11 @@ const AppRoute = AppRouteImport.update({
   path: '/app',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BarfectRoute = BarfectRouteImport.update({
+  id: '/barfect',
+  path: '/barfect',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
@@ -42,6 +49,11 @@ const ContactRoute = ContactRouteImport.update({
 const DemoRoute = DemoRouteImport.update({
   id: '/demo',
   path: '/demo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GastrolyRoute = GastrolyRouteImport.update({
+  id: '/gastroly',
+  path: '/gastroly',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PlatformRoute = PlatformRouteImport.update({
@@ -69,8 +81,10 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/app': typeof AppRoute
+  '/barfect': typeof BarfectRoute
   '/contact': typeof ContactRoute
   '/demo': typeof DemoRoute
+  '/gastroly': typeof GastrolyRoute
   '/platform': typeof PlatformRoute
   '/privacy': typeof PrivacyRoute
   '/rackfolio': typeof RackfolioRoute
@@ -80,8 +94,10 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/app': typeof AppRoute
+  '/barfect': typeof BarfectRoute
   '/contact': typeof ContactRoute
   '/demo': typeof DemoRoute
+  '/gastroly': typeof GastrolyRoute
   '/platform': typeof PlatformRoute
   '/privacy': typeof PrivacyRoute
   '/rackfolio': typeof RackfolioRoute
@@ -92,8 +108,10 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/app': typeof AppRoute
+  '/barfect': typeof BarfectRoute
   '/contact': typeof ContactRoute
   '/demo': typeof DemoRoute
+  '/gastroly': typeof GastrolyRoute
   '/platform': typeof PlatformRoute
   '/privacy': typeof PrivacyRoute
   '/rackfolio': typeof RackfolioRoute
@@ -105,8 +123,10 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/app'
+    | '/barfect'
     | '/contact'
     | '/demo'
+    | '/gastroly'
     | '/platform'
     | '/privacy'
     | '/rackfolio'
@@ -116,8 +136,10 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/app'
+    | '/barfect'
     | '/contact'
     | '/demo'
+    | '/gastroly'
     | '/platform'
     | '/privacy'
     | '/rackfolio'
@@ -127,8 +149,10 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/app'
+    | '/barfect'
     | '/contact'
     | '/demo'
+    | '/gastroly'
     | '/platform'
     | '/privacy'
     | '/rackfolio'
@@ -139,8 +163,10 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   AppRoute: typeof AppRoute
+  BarfectRoute: typeof BarfectRoute
   ContactRoute: typeof ContactRoute
   DemoRoute: typeof DemoRoute
+  GastrolyRoute: typeof GastrolyRoute
   PlatformRoute: typeof PlatformRoute
   PrivacyRoute: typeof PrivacyRoute
   RackfolioRoute: typeof RackfolioRoute
@@ -170,6 +196,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/barfect': {
+      id: '/barfect'
+      path: '/barfect'
+      fullPath: '/barfect'
+      preLoaderRoute: typeof BarfectRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/contact': {
       id: '/contact'
       path: '/contact'
@@ -182,6 +215,13 @@ declare module '@tanstack/react-router' {
       path: '/demo'
       fullPath: '/demo'
       preLoaderRoute: typeof DemoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gastroly': {
+      id: '/gastroly'
+      path: '/gastroly'
+      fullPath: '/gastroly'
+      preLoaderRoute: typeof GastrolyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/platform': {
@@ -219,8 +259,10 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   AppRoute: AppRoute,
+  BarfectRoute: BarfectRoute,
   ContactRoute: ContactRoute,
   DemoRoute: DemoRoute,
+  GastrolyRoute: GastrolyRoute,
   PlatformRoute: PlatformRoute,
   PrivacyRoute: PrivacyRoute,
   RackfolioRoute: RackfolioRoute,
