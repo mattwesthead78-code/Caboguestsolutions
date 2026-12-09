@@ -176,12 +176,33 @@ export const en = {
   "page.work.title": "Tap through the work, not a brochure.",
   "page.work.lede":
     "Four corners of RackFolio. This is the staff side — the tablet on the desk — not the guest app.",
-  "page.about.title": "A team that stays close.",
-  "page.about.lede": "We build RackFolio and the guest apps, then we tailor both. Few people, on purpose. You talk to our team of experts, not a ticket queue.",
+  "page.about.title": "About CaboGuest Solutions",
+  "page.about.lede":
+    "Matt and Fabi started CaboGuest Solutions after working the floor in Cabo San Lucas, and after years of moving guests and crews around the Americas. Independent hotels, restaurants, bars, villas and charter boats were stuck with the same choice: software built for a 400-room chain, or a Saturday run on WhatsApp, a notebook and memory.",
   "page.about.close":
     "We watch a turnover, we look at the linen pile, we sit through a night audit if that's what it takes. The software has to survive a Saturday with two people on — and it has to feel instant on a cheap tablet.",
   "page.about.team": "Who you'll talk to",
   "page.about.approach": "How a build goes",
+  "page.about.origin": "We build the software around the house. Not the other way around.",
+  "page.about.products": "What we build",
+  "page.about.rackfolio":
+    "RackFolio is for the property. Arrivals, rooms, extensions, housekeeping, maintenance, linen, staff clock-in and the close of day. If the house also takes bookings from the sites it already uses, those sit on the same board.",
+  "page.about.gastroly":
+    "Gastroly is for the restaurant. Tables, orders, the kitchen screen, stock that comes off with each sale, and the close of service.",
+  "page.about.barfect":
+    "Barfect is for the bar or café. Tabs, rounds from the floor, the ticket board, pour cost, and the close of night.",
+  "page.about.guest":
+    "The guest app is separate. It carries your name and your logo. Guests check in, ask for towels, see the house rules and book a transfer or a tour without stopping the desk.",
+  "page.about.separate":
+    "Each one is its own software. A restaurant does not have to buy a hotel desk. A bar does not have to buy a restaurant system. Where a house needs more than one, we fit them, and we leave out what you do not use.",
+  "page.about.languages":
+    "English and Spanish are both in the software, so the manager, the server and the cleaner can each work in the language they use on shift.",
+  "page.about.how": "How it runs",
+  "page.about.howBody":
+    "We sit down with your rooms, your tables or your bar before anything goes live. We host it, so a full Saturday does not crawl, and the updates come with the subscription. There is no fee per person on the phones your team already carries.",
+  "page.about.talk": "Talk to us",
+  "page.about.talkBody":
+    "You talk to Matt and Fabi. Not a call centre. WhatsApp or the form on the site. We will walk you through the software that fits the house, on your rooms or your service, not on a sample.",
   "page.contact.title": "Talk to our team of experts.",
   "page.contact.lede": "Tell us what you run. An expert answers, usually the same day.",
   "page.contact.replies":

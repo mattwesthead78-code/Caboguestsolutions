@@ -172,12 +172,33 @@ export const zh: Record<MessageKey, string> = {
   "page.work.title": "亲手操作，而不是看宣传册。",
   "page.work.lede":
     "RackFolio 的四个场景。这是员工端，也就是前台的平板电脑，而不是客人 App。",
-  "page.about.title": "一个小团队，始终在你身边。",
-  "page.about.lede": "我们打造 RackFolio 和客人 App，再为每位客户量身调整。团队小是我们的选择。您直接对接我们的专家团队，而不是排队等工单。",
+  "page.about.title": "关于 CaboGuest Solutions",
+  "page.about.lede":
+    "Matt 和 Fabi 在卡波圣卢卡斯做过一线，又在美洲各地安排过客人和团队，之后创办了 CaboGuest Solutions。独立的酒店、餐厅、酒吧、别墅和包船都面临同一个选择：用一套为四百间房的连锁设计的软件，或者靠 WhatsApp、笔记本和记忆撑过一个周六。",
   "page.about.close":
     "我们会现场看一次翻房，看看布草堆，必要时陪您熬完一次夜审。软件必须撑得住只有两个人当班的周六，而且在便宜的平板上也要反应迅速。",
   "page.about.team": "与您沟通的人",
   "page.about.approach": "项目如何推进",
+  "page.about.origin": "软件围着店来做。不是反过来。",
+  "page.about.products": "我们做的软件",
+  "page.about.rackfolio":
+    "RackFolio 管物业。抵达、房间、续住、客房、维修、布草、员工打卡和当日结算。如果店里也从现有渠道接预订，这些会出现在同一块板上。",
+  "page.about.gastroly":
+    "Gastroly 管餐厅。桌位、点单、厨房屏、每卖出一份就扣减的库存，以及收市。",
+  "page.about.barfect":
+    "Barfect 管酒吧或咖啡馆。账单、楼面下单、出单板、每杯的成本，以及打烊。",
+  "page.about.guest":
+    "客人 App 是单独的。上面是您的名字和标志。客人可以办理入住、要毛巾、看店规、订接送或游览，而不必堵住前台。",
+  "page.about.separate":
+    "每一套都是自己的软件。餐厅不必买酒店前台。酒吧不必买餐厅系统。一家店如果需要不止一套，我们按店来配，用不到的就不放进去。",
+  "page.about.languages":
+    "软件有英语和西班牙语，经理、服务员和清洁可以各自用当班的语言。",
+  "page.about.how": "怎么运行",
+  "page.about.howBody":
+    "上线之前，我们先看您的房间、餐桌或吧台。由我们托管，所以一个满员的周六不会变慢，更新包含在订阅里。团队已有的手机不按人头收费。",
+  "page.about.talk": "跟我们谈",
+  "page.about.talkBody":
+    "您直接跟 Matt 和 Fabi 谈。不是呼叫中心。用 WhatsApp，或网站上的表单。我们用适合这家店的软件来演示，用您的房间或您的服务，不用样板。",
   "page.contact.title": "与我们的专家团队聊聊。",
   "page.contact.lede": "告诉我们您经营什么。专家会回复您，通常在当天。",
   "page.contact.replies":

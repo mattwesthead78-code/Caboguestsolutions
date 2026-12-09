@@ -172,12 +172,33 @@ export const fr: Record<MessageKey, string> = {
   "page.work.title": "Parcourez le vrai travail, pas une brochure.",
   "page.work.lede":
     "Quatre coins de RackFolio. C’est le côté équipe — la tablette de la réception — pas l’app client.",
-  "page.about.title": "Une petite équipe, toujours proche.",
-  "page.about.lede": "Nous créons RackFolio et les apps clients, puis nous adaptons les deux. Petits exprès. Vous parlez à notre équipe d'experts, pas à une file de tickets.",
+  "page.about.title": "À propos de CaboGuest Solutions",
+  "page.about.lede":
+    "Matt et Fabi ont créé CaboGuest Solutions après avoir travaillé en salle à Cabo San Lucas, et après des années à faire circuler des clients et des équipes dans les Amériques. Les hôtels, restaurants, bars, villas et bateaux de charter indépendants avaient le même choix : un logiciel fait pour une chaîne de 400 chambres, ou un samedi sur WhatsApp, un carnet et la mémoire.",
   "page.about.close":
     "Nous assistons à une rotation de chambres, nous regardons la pile de linge, nous restons pour un audit de nuit s’il le faut. Le logiciel doit survivre à un samedi à deux — et paraître instantané sur une tablette bon marché.",
   "page.about.team": "Vos interlocuteurs",
   "page.about.approach": "Comment se passe un projet",
+  "page.about.origin": "Nous construisons le logiciel autour de la maison. Pas l’inverse.",
+  "page.about.products": "Ce que nous faisons",
+  "page.about.rackfolio":
+    "RackFolio est pour l’établissement. Arrivées, chambres, prolongations, ménage, maintenance, linge, pointage du personnel et clôture de la journée. Si la maison prend aussi des réservations sur les sites qu’elle utilise déjà, elles sont sur le même tableau.",
+  "page.about.gastroly":
+    "Gastroly est pour le restaurant. Tables, commandes, l’écran cuisine, le stock qui baisse à chaque vente, et la clôture du service.",
+  "page.about.barfect":
+    "Barfect est pour le bar ou le café. Additions, tournées depuis la salle, le tableau des tickets, le coût de chaque dose, et la clôture de la nuit.",
+  "page.about.guest":
+    "L’app client est à part. Elle porte votre nom et votre logo. Le client s’enregistre, demande des serviettes, lit le règlement et réserve un transfert ou une excursion sans bloquer la réception.",
+  "page.about.separate":
+    "Chacun est un logiciel à part. Un restaurant n’a pas à acheter une réception d’hôtel. Un bar n’a pas à acheter un système de restaurant. Si la maison en a besoin de plusieurs, nous les ajustons, et nous laissons de côté ce que vous n’utilisez pas.",
+  "page.about.languages":
+    "Le logiciel est en anglais et en espagnol, pour que le responsable, le serveur et la personne qui nettoie travaillent dans la langue du service.",
+  "page.about.how": "Comment ça tourne",
+  "page.about.howBody":
+    "Nous nous asseyons avec vos chambres, vos tables ou votre bar avant que quoi que ce soit ne soit en ligne. Nous l’hébergeons, pour qu’un samedi plein ne rame pas, et les mises à jour sont dans l’abonnement. Pas de frais par personne sur les téléphones que l’équipe a déjà.",
+  "page.about.talk": "Parlez-nous",
+  "page.about.talkBody":
+    "Vous parlez à Matt et Fabi. Pas à un centre d’appels. WhatsApp ou le formulaire du site. Nous vous montrons le logiciel qui convient à la maison, sur vos chambres ou votre service, pas sur un exemple.",
   "page.contact.title": "Parlez à notre équipe d'experts.",
   "page.contact.lede": "Dites-nous ce que vous gérez. Un expert vous répond, en général le jour même.",
   "page.contact.replies":
