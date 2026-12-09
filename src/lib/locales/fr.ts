@@ -192,7 +192,7 @@ export const fr: Record<MessageKey, string> = {
   "page.about.separate":
     "Chacun est un logiciel à part. Un restaurant n’a pas à acheter une réception d’hôtel. Un bar n’a pas à acheter un système de restaurant. Si la maison en a besoin de plusieurs, nous les ajustons, et nous laissons de côté ce que vous n’utilisez pas.",
   "page.about.languages":
-    "Le logiciel est en anglais, espagnol, portugais, français, allemand et chinois, pour que le responsable, le serveur et la personne qui nettoie travaillent dans la langue du service.",
+    "Nous écrivons le logiciel dans les langues de cette maison, pour que le responsable, le serveur et la personne qui nettoie travaillent dans la langue du service.",
   "page.about.how": "Comment ça tourne",
   "page.about.howBody":
     "Nous nous asseyons avec vos chambres, vos tables ou votre bar avant que quoi que ce soit ne soit en ligne. Nous l’hébergeons, pour qu’un samedi plein ne rame pas, et les mises à jour sont dans l’abonnement. Pas de frais par personne sur les téléphones que l’équipe a déjà.",

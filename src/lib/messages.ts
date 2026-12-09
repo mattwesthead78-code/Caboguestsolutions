@@ -196,7 +196,7 @@ export const en = {
   "page.about.separate":
     "Each one is its own software. A restaurant does not have to buy a hotel desk. A bar does not have to buy a restaurant system. Where a house needs more than one, we fit them, and we leave out what you do not use.",
   "page.about.languages":
-    "The software is in English, Spanish, Portuguese, French, German and Chinese, so the manager, the server and the cleaner can each work in the language they use on shift.",
+    "We write the software in the languages the house uses, so the manager, the server and the cleaner can each work in the language of their shift.",
   "page.about.how": "How it runs",
   "page.about.howBody":
     "We sit down with your rooms, your tables or your bar before anything goes live. We host it, so a full Saturday does not crawl, and the updates come with the subscription. There is no fee per person on the phones your team already carries.",
