@@ -16,18 +16,18 @@ import { SpeakButton } from "@/components/speak-button";
 import { WhatYouGet } from "@/components/what-you-get";
 import { whatsapp } from "@/lib/content";
 import type { BusinessId } from "@/components/inquiry-form";
-import type { MessageKey } from "@/lib/messages";
+import { localizedSeo, type MessageKey } from "@/lib/messages";
 import { useCopy } from "@/lib/use-copy";
 import { cn } from "@/lib/utils";
 
-// No production domain is configured yet, so the graph leaves out `url` and `logo` rather than guess one.
 const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "Organization",
       "@id": "#org",
-      name: "CaboGuest Solutions",
+      name: "Cabo Guest Solutions",
+      url: "https://www.caboguestsolutions.com",
       contactPoint: {
         "@type": "ContactPoint",
         telephone: whatsapp.phone,
@@ -37,20 +37,26 @@ const structuredData = {
     {
       "@type": "SoftwareApplication",
       name: "RackFolio",
+      url: "https://www.caboguestsolutions.com/rackfolio",
       applicationCategory: "BusinessApplication",
       operatingSystem: "Web, Android",
       description:
-        "Front-desk software for Hotels, Restaurants, Villas, Bars and Cafés: bookings, rooms, staff hours and payments on one live board.",
+        "Front-desk software for hotels, hostels and villas. Rooms, housekeeping, staff and the close of day, with the house's own name on it.",
       publisher: { "@id": "#org" },
     },
   ],
 };
 
 export const Route = createFileRoute("/rackfolio")({
-  head: () => ({
-    meta: [{ title: "RackFolio · Hotel, restaurant and bar software | CaboGuest" }],
-    scripts: [{ type: "application/ld+json", children: JSON.stringify(structuredData) }],
-  }),
+  head: ({ matches }) => {
+    const seo = localizedSeo("meta.rackfolio.title", "meta.rackfolio.description", "/rackfolio")({
+      matches,
+    });
+    return {
+      ...seo,
+      scripts: [{ type: "application/ld+json", children: JSON.stringify(structuredData) }],
+    };
+  },
   component: RackFolio,
 });
 

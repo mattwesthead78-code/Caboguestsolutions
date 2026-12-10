@@ -1,11 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageIntro, SiteShell } from "@/components/site-shell";
 import { email, whatsapp } from "@/lib/content";
-import { localizedTitle } from "@/lib/messages";
+import { localizedSeo } from "@/lib/messages";
 import { useCopy } from "@/lib/use-copy";
 
 export const Route = createFileRoute("/about")({
-  head: localizedTitle("meta.about.title"),
+  head: localizedSeo("meta.about.title", "meta.about.description", "/about"),
   component: About,
 });
 

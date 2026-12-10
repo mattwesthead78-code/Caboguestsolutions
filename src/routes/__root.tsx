@@ -7,17 +7,12 @@ import { themeInitScript } from "@/components/theme-toggle";
 import { Pointer } from "@/components/pointer";
 import appCss from "../styles.css?url";
 
-const APP_NAME = "CaboGuest Solutions";
-const APP_DESC =
-  "RackFolio and guest apps for Hotels, Restaurants, Villas, Bars and Cafés. Subscription software, hosted for speed, cut to each house.";
-
 export const Route = createRootRoute({
   head: () => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: APP_NAME },
-      { name: "description", content: APP_DESC },
+      { name: "robots", content: "index, follow" },
       { name: "theme-color", content: "#032736" },
     ],
     links: [

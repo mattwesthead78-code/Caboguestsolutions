@@ -37,12 +37,26 @@ export const pt: Record<MessageKey, string> = {
   "solutions.hero.seo": "seu hotel, restaurante, bar, villa ou agência de turismo.",
   "solutions.problem.b5": "Notas fiscais à mão e o fechamento de caixa numa planilha",
   "solutions.problem.a5": "Faturas com NIT pelo SIAT, e dinheiro e pagamentos QR no mesmo fechamento do dia.",
-  "meta.home.title": "Software para hotéis e restaurantes · CaboGuest Solutions",
-  "meta.home.description": "Recepção, caixa, cozinha e bar num só sistema ao vivo. Faturação SIAT, pagamentos QR e app para hóspedes. Para negócios na Bolívia.",
-  "meta.gastroly.title": "Gastroly · Software para restaurantes e cozinhas · CaboGuest Solutions",
-  "meta.barfect.title": "Barfect · Software para bares e cafés · CaboGuest Solutions",
-  "meta.about.title": "Sobre nós · CaboGuest Solutions",
-  "meta.contact.title": "Contato · CaboGuest Solutions",
+  "meta.home.title": "Software para hotéis, restaurantes e bares · Cabo Guest Solutions",
+  "meta.home.description":
+    "A Cabo Guest Solutions faz o RackFolio para hotéis, o Gastroly para restaurantes, o Barfect para bares e um app de hóspedes com o nome da casa. Cada um é o seu próprio software, escrito para aquele negócio e hospedado por nós.",
+  "meta.gastroly.title": "Gastroly · Software para restaurantes · Cabo Guest Solutions",
+  "meta.gastroly.description":
+    "Gastroly é software para restaurantes. O caixa, a tela da cozinha, o estoque e o fechamento do serviço. Vendido à parte.",
+  "meta.barfect.title": "Barfect · Software para bares e cafés · Cabo Guest Solutions",
+  "meta.barfect.description":
+    "Barfect é software para bares e cafés. Contas, o quadro de pedidos, o custo de cada dose e o fechamento da noite. Vendido à parte.",
+  "meta.rackfolio.title": "RackFolio · Software para hotéis e hostels · Cabo Guest Solutions",
+  "meta.rackfolio.description":
+    "RackFolio é a recepção para hotéis, hostels e villas. Quartos, limpeza, equipe e o fechamento do dia, com o nome da casa.",
+  "meta.about.title": "Sobre nós · Cabo Guest Solutions",
+  "meta.about.description":
+    "Matt e Fabi fazem o software em volta da casa. RackFolio, Gastroly, Barfect e um app de hóspedes, cada um à parte.",
+  "meta.contact.title": "Contato · Cabo Guest Solutions",
+  "meta.contact.description":
+    "Diga se você tem um hotel, um restaurante ou um bar. Respondemos, em geral no mesmo dia.",
+  "meta.privacy.title": "Privacidade · Cabo Guest Solutions",
+  "meta.privacy.description": "Como a Cabo Guest Solutions trata dados pessoais.",
   "solutions.hero.lede": "Chega de comandas em papel, grupos de conversa e coisas que só uma pessoa lembra. Criamos um único sistema ao vivo em torno de como sua equipe já trabalha, hospedamos e seguimos melhorando. Para hotéis, restaurantes, villas, bares e operadores de passeios.",
   "solutions.hero.browse": "Ver soluções",
   "solutions.list.kicker": "Soluções",

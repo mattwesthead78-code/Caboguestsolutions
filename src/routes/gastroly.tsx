@@ -1,8 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ProductPage } from "@/components/product-page";
-import { localizedTitle } from "@/lib/messages";
+import { localizedSeo } from "@/lib/messages";
 
 export const Route = createFileRoute("/gastroly")({
-  head: localizedTitle("meta.gastroly.title"),
+  head: localizedSeo("meta.gastroly.title", "meta.gastroly.description", "/gastroly"),
   component: () => <ProductPage id="gastroly" />,
 });

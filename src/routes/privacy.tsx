@@ -2,9 +2,10 @@ import { createFileRoute } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { PageIntro, SiteShell } from "@/components/site-shell";
 import { company, email, lines } from "@/lib/content";
+import { localizedSeo } from "@/lib/messages";
 
 export const Route = createFileRoute("/privacy")({
-  head: () => ({ meta: [{ title: `Privacy · ${company.name}` }] }),
+  head: localizedSeo("meta.privacy.title", "meta.privacy.description", "/privacy"),
   component: Privacy,
 });
 

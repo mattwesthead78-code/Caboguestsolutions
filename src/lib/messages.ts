@@ -1,3 +1,4 @@
+import { pageSeo } from "@/lib/seo";
 import { de } from "@/lib/locales/de";
 import { es } from "@/lib/locales/es";
 import { fr } from "@/lib/locales/fr";
@@ -41,12 +42,26 @@ export const en = {
   "solutions.hero.seo": "hotel, restaurant, bar, villa or tour company.",
   "solutions.problem.b5": "Invoices written by hand and a cash close done in a spreadsheet",
   "solutions.problem.a5": "Tax invoices with NIT through SIAT, and cash and QR payments in the same close of day.",
-  "meta.home.title": "Hotel, Restaurant & Bar Software · CaboGuest Solutions",
-  "meta.home.description": "Front desk, register, kitchen and bar in one live system. SIAT invoicing, QR payments and a guest app. For businesses in Bolivia.",
-  "meta.gastroly.title": "Gastroly · Restaurant and Kitchen Software · CaboGuest Solutions",
-  "meta.barfect.title": "Barfect · Bar and Café Software · CaboGuest Solutions",
-  "meta.about.title": "About Us · CaboGuest Solutions",
-  "meta.contact.title": "Contact Our Team · CaboGuest Solutions",
+  "meta.home.title": "Hotel, restaurant and bar software · Cabo Guest Solutions",
+  "meta.home.description":
+    "Cabo Guest Solutions builds RackFolio for hotels, Gastroly for restaurants, Barfect for bars, and a guest app in the house's own name. Each one is its own software, written for that business and hosted by us.",
+  "meta.gastroly.title": "Gastroly · Restaurant software · Cabo Guest Solutions",
+  "meta.gastroly.description":
+    "Gastroly is restaurant software. The register, the kitchen screen, stock and the close of service. Sold on its own.",
+  "meta.barfect.title": "Barfect · Bar and café software · Cabo Guest Solutions",
+  "meta.barfect.description":
+    "Barfect is bar and café software. Tabs, the ticket board, pour cost and the close of night. Sold on its own.",
+  "meta.rackfolio.title": "RackFolio · Hotel and hostel software · Cabo Guest Solutions",
+  "meta.rackfolio.description":
+    "RackFolio is the desk for hotels, hostels and villas. Rooms, housekeeping, staff and the close of day, with the house's own name on it.",
+  "meta.about.title": "About · Cabo Guest Solutions",
+  "meta.about.description":
+    "Matt and Fabi build software around the house. RackFolio, Gastroly, Barfect and a guest app, each sold on its own.",
+  "meta.contact.title": "Contact · Cabo Guest Solutions",
+  "meta.contact.description":
+    "Tell us whether you run a hotel, a restaurant or a bar. We answer, usually the same day.",
+  "meta.privacy.title": "Privacy · Cabo Guest Solutions",
+  "meta.privacy.description": "How Cabo Guest Solutions handles personal information.",
   "solutions.hero.lede": "No more paper tickets, group chats and things only one person remembers. We build one live system around how your team already works, then host it and keep improving it. For Hotels, Restaurants, Villas, Bars and Tour Operators.",
   "solutions.hero.browse": "Browse solutions",
   "solutions.list.kicker": "Solutions",
@@ -498,8 +513,15 @@ export const messages: Record<
 };
 
 // Route `head` for a localized tab title; the root loader's data is the visitor's language.
-export const localizedTitle =
-  (key: MessageKey) =>
-  ({ matches }: { matches: { loaderData?: unknown }[] }) => ({
-    meta: [{ title: messages[(matches[0]?.loaderData as keyof typeof messages | undefined) ?? "en"][key] }],
-  });
+export function localizedSeo(titleKey: MessageKey, descriptionKey: MessageKey, path: string) {
+  return ({ matches }: { matches: { loaderData?: unknown }[] }) => {
+    const locale = (matches[0]?.loaderData as keyof typeof messages | undefined) ?? "en";
+    const copy = messages[locale] ?? messages.en;
+    return pageSeo({
+      title: copy[titleKey],
+      description: copy[descriptionKey],
+      path,
+      locale,
+    });
+  };
+}

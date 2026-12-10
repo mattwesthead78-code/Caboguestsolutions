@@ -3,11 +3,11 @@ import { ArrowRight, MessageCircle } from "lucide-react";
 import { type BusinessId, InquiryForm, isBusinessId } from "@/components/inquiry-form";
 import { PageIntro, SiteShell } from "@/components/site-shell";
 import { lines } from "@/lib/content";
-import { localizedTitle } from "@/lib/messages";
+import { localizedSeo } from "@/lib/messages";
 import { useCopy } from "@/lib/use-copy";
 
 export const Route = createFileRoute("/contact")({
-  head: localizedTitle("meta.contact.title"),
+  head: localizedSeo("meta.contact.title", "meta.contact.description", "/contact"),
   validateSearch: (search: Record<string, unknown>): { type?: BusinessId } =>
     isBusinessId(search.type) ? { type: search.type } : {},
   component: Contact,

@@ -19,25 +19,27 @@ import { ProblemFix } from "@/components/problem-fix";
 import { LiveChip, ScreenFrame } from "@/components/screen-frame";
 import { SiteShell, Title } from "@/components/site-shell";
 import { SpeakButton } from "@/components/speak-button";
-import { company, email, socials, whatsapp } from "@/lib/content";
+import { email, socials, whatsapp } from "@/lib/content";
 import type { Locale } from "@/lib/i18n";
 import { messages, type MessageKey } from "@/lib/messages";
+import { pageSeo } from "@/lib/seo";
 import { useCopy } from "@/lib/use-copy";
 import { cn } from "@/lib/utils";
 
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  name: company.name,
+  name: "Cabo Guest Solutions",
+  url: "https://www.caboguestsolutions.com",
+  logo: "https://www.caboguestsolutions.com/images/logo.png",
   email,
   telephone: whatsapp.phone,
-  areaServed: { "@type": "Country", name: "Bolivia" },
   sameAs: socials.map((s) => s.href),
   contactPoint: {
     "@type": "ContactPoint",
     telephone: whatsapp.phone,
     contactType: "sales",
-    availableLanguage: ["Spanish", "English"],
+    email,
   },
 };
 
@@ -45,11 +47,16 @@ export const Route = createFileRoute("/")({
   // The root loader resolves the visitor's language, so the first HTML already carries the localized head.
   head: ({ matches }) => {
     const copy = messages[(matches[0]?.loaderData as Locale | undefined) ?? "en"];
+    const locale = (matches[0]?.loaderData as Locale | undefined) ?? "en";
+    const seo = pageSeo({
+      title: copy["meta.home.title"],
+      description: copy["meta.home.description"],
+      path: "/",
+      locale,
+    });
     return {
-      meta: [
-        { title: copy["meta.home.title"] },
-        { name: "description", content: copy["meta.home.description"] },
-      ],
+      meta: seo.meta,
+      links: seo.links,
       scripts: [{ type: "application/ld+json", children: JSON.stringify(structuredData) }],
     };
   },
