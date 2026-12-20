@@ -19,7 +19,7 @@ import { ProblemFix } from "@/components/problem-fix";
 import { LiveChip, ScreenFrame } from "@/components/screen-frame";
 import { SiteShell, Title } from "@/components/site-shell";
 import { SpeakButton } from "@/components/speak-button";
-import { email, socials, whatsapp } from "@/lib/content";
+import { email, socials } from "@/lib/content";
 import type { Locale } from "@/lib/i18n";
 import { messages, type MessageKey } from "@/lib/messages";
 import { pageSeo } from "@/lib/seo";
@@ -28,19 +28,47 @@ import { cn } from "@/lib/utils";
 
 const structuredData = {
   "@context": "https://schema.org",
-  "@type": "Organization",
-  name: "Cabo Guest Solutions",
-  url: "https://www.caboguestsolutions.com",
-  logo: "https://www.caboguestsolutions.com/images/logo.png",
-  email,
-  telephone: whatsapp.phone,
-  sameAs: socials.map((s) => s.href),
-  contactPoint: {
-    "@type": "ContactPoint",
-    telephone: whatsapp.phone,
-    contactType: "sales",
-    email,
-  },
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.caboguestsolutions.com/#org",
+      name: "Cabo Guest Solutions",
+      url: "https://www.caboguestsolutions.com",
+      logo: "https://www.caboguestsolutions.com/images/logo.png",
+      email,
+      address: { "@type": "PostalAddress", addressCountry: "GB" },
+      areaServed: "Worldwide",
+      sameAs: socials.map((s) => s.href),
+    },
+    {
+      "@type": "SoftwareApplication",
+      name: "RackFolio",
+      applicationCategory: "BusinessApplication",
+      operatingSystem: "Web, Android",
+      url: "https://www.caboguestsolutions.com/rackfolio",
+      description:
+        "Front-desk software for hotels, hostels and villas. Sold on its own.",
+      publisher: { "@id": "https://www.caboguestsolutions.com/#org" },
+    },
+    {
+      "@type": "SoftwareApplication",
+      name: "Gastroly",
+      applicationCategory: "BusinessApplication",
+      operatingSystem: "Web, Android",
+      url: "https://www.caboguestsolutions.com/gastroly",
+      description: "Restaurant software. The register, the kitchen screen and the close of service. Sold on its own.",
+      publisher: { "@id": "https://www.caboguestsolutions.com/#org" },
+    },
+    {
+      "@type": "SoftwareApplication",
+      name: "Barfect",
+      applicationCategory: "BusinessApplication",
+      operatingSystem: "Web, Android",
+      url: "https://www.caboguestsolutions.com/barfect",
+      description: "Bar and café software. Tabs, the ticket board and the close of night. Sold on its own.",
+      publisher: { "@id": "https://www.caboguestsolutions.com/#org" },
+    },
+  ],
 };
 
 export const Route = createFileRoute("/")({

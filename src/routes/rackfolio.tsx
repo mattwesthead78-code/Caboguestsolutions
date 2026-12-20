@@ -28,11 +28,7 @@ const structuredData = {
       "@id": "#org",
       name: "Cabo Guest Solutions",
       url: "https://www.caboguestsolutions.com",
-      contactPoint: {
-        "@type": "ContactPoint",
-        telephone: whatsapp.phone,
-        contactType: "sales",
-      },
+      address: { "@type": "PostalAddress", addressCountry: "GB" },
     },
     {
       "@type": "SoftwareApplication",

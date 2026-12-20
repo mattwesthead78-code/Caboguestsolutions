@@ -39,3 +39,21 @@ export function pageSeo(opts: {
     links: [{ rel: "canonical", href: url }],
   };
 }
+
+/** Search record for one product. No price, no country, not bundled with the others. */
+export function softwareJsonLd(name: string, path: string, description: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name,
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Web, Android",
+    url: `${SITE}${path}`,
+    description,
+    publisher: {
+      "@type": "Organization",
+      name: "Cabo Guest Solutions",
+      url: SITE,
+    },
+  };
+}
